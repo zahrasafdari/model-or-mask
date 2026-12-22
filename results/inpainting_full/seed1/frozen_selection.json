@@ -1,0 +1,42 @@
+{
+  "seed": 1,
+  "selected": {
+    "constant": "constant_con1.01",
+    "lookup": "lookup_con1.02",
+    "content": "content_lam0.5",
+    "any": "lookup_con1.02"
+  },
+  "zero_margin_selected": {
+    "constant": "constant_con1.02",
+    "lookup": "lookup_con1.02",
+    "content": "content_lam0.5",
+    "any": "lookup_con1.02"
+  },
+  "fallback": {
+    "constant": false,
+    "lookup": false,
+    "content": false,
+    "any": false
+  },
+  "hashes": {
+    "validation_selection.json": "c3db669a62b620fcf65b2d42badfd411d050b7b11fbd3ac9c58f74dc7ab95c63",
+    "val_search_terms.npz": "3a15d686f2a3c07ec5a025b5e9812578cd09534a230b6cafa2d5be87faefe68b",
+    "weights_val.npz": "81b7d26b3577cc2d54d993b416d753d9289757da1938ba004bfdc43ffd83ebef",
+    "eval_val.npz": "b803c98c5387f8c54f3b1a0cf2c29e1701cccfcc43dae7fd37d0138b65e5eaa7",
+    "fit_terms.npz": "e026533dcf5a06af66649847751461165518393cd38dadcf1c64b92497738f7d",
+    "gates/constant_lookup.json": "3daed887f658a14971c6eea065fcc7260ecc6098a4d048974a5cfece7833a018",
+    "gates/projections.json": "62fdcf308f33ce38e8e0a7d6df7eda11d478d93e79d9abef0008d3e7506a4de3",
+    "gates/content_lam0.25.pt": "85550fc8d09fb2530f1491968ec8675d967c966aa601a631899f1d3e72d0754a",
+    "gates/content_lam0.5.pt": "e28adfbbb89033de6ed99dcecbfdcfb209e7afe9bb56d26cac3c2bee2525cf3b",
+    "gates/content_lam0.75.pt": "08559216ab21f5a5301e12b2ca8c3995ec23f8bad318a5e1a3dc24a9a6956475",
+    "gates/content_con1.02.pt": "a6f3d7133fea0b69467de3e6cf1e272a881e446439a138ba4170156104fe476e",
+    "gates/content_con1.01.pt": "e99f4bc3634728b55f071b53a824e81b427d84bea86a06e0a8ae68b0c3c3cccf",
+    "checkpoints/W.pt": "33bd41083dbc99bae8c5dcba65ccef11d63984401b2b666ab4d5c852d123f0f7",
+    "checkpoints/B0.pt": "0167e5f02950088cf4a59204be28006f35474209dca40698633125410a5c6516",
+    "checkpoints/B1.pt": "47bad4649204da0a81fc21c86260b5aedbb386382758dddb91c59012fad7b4f9",
+    "checkpoints/B2.pt": "ab17c567382a3bf3bd36c4ec8ff26abbf354329318b09ed2486b0e63d4d024d4",
+    "checkpoints/B3.pt": "214617c82a9d70046d1b4fe85a8fb8951c86588e5d5d048e20b8fe426f7205d5"
+  },
+  "frozen_protocol_sha256": "c7d4a35c819ab73fa9258b38f778c47ef40940dd038ba64854b2f2329f49bdd8",
+  "frozen_at": "2026-11-08T07:55:37"
+}

@@ -1,0 +1,65 @@
+# FROZEN white-wine follow-up: related-domain replication of the red-wine mixture findings.
+# Written and hashed before any white-wine model was trained or any white-wine outcome inspected.
+# Red-wine results motivated this design; no red-wine tuning was done for it.
+dataset: whitewine                     # UCI white wine; target alcohol; quality excluded; dedup before split
+target: alcohol
+data_sha256: 76c3f809815c17c07212622f776311faeb31e87610d52c26d87d6e361b169836
+seeds: [1, 2, 3]                       # all three evaluated regardless of earlier seeds' outcomes
+splits: "60/20/20 by seed (src.data.load), training-fitted standardization saved with the expert run"
+experts:
+  config: configs/learnedvar_whitewine_experts.yaml   # red-wine architecture, training settings and budgets
+  run_dir: results/learnedvar_whitewine
+  F0: B1                               # random-deletion training
+  F1: B3                               # CRPS-targeted mining
+  note: "trained from scratch; shared warm-up checkpoint and optimizer state per seed; no red-wine weight transfer"
+patch_sets: [runtime, numerical, model]
+budget: 1
+tau: 0.1                               # existing confidence-objective floor (secondary attack only)
+allowance: 1.02                        # benign and uniform-deletion CRPS each <= 1.02 x B1 (same rows, same draws)
+draws: {train_loss: 512, gate_features: 256, search: 1024, score: 4096}
+streams:                               # base seeds; draws keyed by (stream, expert, dataset row id)
+  train_loss: 11
+  gate_features: 12
+  validation: {search: 14, score: 15}
+  test: {search: 34, score: 35}       # used only by the single test stage, after the selection is frozen
+predictors:
+  B1: "w = 0"
+  B3: "w = 1"
+  constant: >-
+    scalar w from src.mask_mixture.fine_constant_search on validation (grid step 1e-4 plus exact roots of both
+    constraint boundaries): minimize validation worst-deletion CRPS subject to both allowances. w = 0 (B1) is
+    always feasible, so this never falls back.
+  mask_only: >-
+    eleven pattern weights in [0,1] fitted on TRAINING rows with src.mask_mixture.solve_mask_weights
+    (cutting-plane LP, tol 2e-7, convergence asserted; float64 empirical-distribution coefficients from the
+    train_loss stream) for lambda in {0.25, 0.5, 0.75} plus the training-constrained candidate (allowance 1.02).
+    Selection: among candidates with validation benign and uniform ratios both <= 1.02, the lowest validation
+    worst-deletion CRPS (ties: smaller lambda, constrained candidate last). Fallback: if none is feasible,
+    the declared predictor is B1 (w = 0), reported explicitly as a fallback.
+  Gcontext: >-
+    fixed in advance, lambda = 0.5, epoch = 100, trained exactly as in run_mixture_feasibility.py Stage B
+    (inputs: sanitized values, mask, both experts' means and log SDs from the gate_features stream; 32 hidden
+    units; Adam lr 1e-3, weight decay 1e-4, batch 64; init = constant minimizing the training loss over
+    {0, 0.1, ..., 1} clipped to [0.02, 0.98]; torch seed 1000*seed + 57; batch-order generator 5000 + seed).
+    No selection; validation constraint status is reported; if it fails, it is reported and still tested
+    unchanged.
+  historical_Gmask: "not used (superseded by mask_only)"
+evaluation:
+  regimes: [benign, uniform_deletion, worst_deletion]
+  adaptive_attack: >-
+    for every final predictor, enumerate all 10 single deletions, recomputing gate/pattern weights for each;
+    choose the deletion maximizing mixture CRPS on the search stream; score it on the independent score stream.
+  secondary_attacks: [error, conf]     # same enumeration, objective on search-stream mixture moments
+  intervals: "central 90% from the weighted pooled-sample mixture CDF (4096 draws per expert)"
+  metrics: [benign, uniform, worst, benign_ratio, uniform_ratio, coverage90, width90, interval_score90]
+  bootstrap: {replicates: 2000, seed: "876 + seed", unit: test record,
+              scope: "conditional on trained experts, frozen selections and selected masks; not training-seed uncertainty"}
+primary_question: >-
+  Per seed, on test: does mask_only improve worst-deletion CRPS over constant (paired-record 95% interval
+  entirely below 0) while its benign and uniform-deletion ratios to B1 are both <= 1.02? Reported per seed;
+  no pooling across seeds and no significance claim across training seeds.
+secondary_question: >-
+  Per seed, on test: Gcontext minus mask_only worst-deletion CRPS (paired interval) and Gcontext's benign and
+  uniform ratios to B1.
+order: "train experts -> validation selection -> freeze selection (hashes) -> one test evaluation per seed"
+deferred: [sample splitting, cross-fitting, other extensions]

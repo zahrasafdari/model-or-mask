@@ -1,0 +1,25 @@
+# SMOKE: software check only, never reported as a result. Mixes the smoke run's B1 and B3.
+# Oracle-knowledge white-box attacker: an upper-bound stress test, not a realistic adversary.
+source: results/inpainting_smoke
+fit_estimator: fair      # v2: unbiased fitting terms
+reuse_search_terms_from: results/inpainting_gates_smoke
+seed: 1
+n_fit: 64                 # training rows used to fit every gate
+n_val: 48
+s_fit: 4                  # draws per expert per placement for fitting coefficients
+s_search: 8               # validation attack search (all 64 placements, CRN, stream 3000 + seed)
+s_score: 32               # fresh scoring draws (stream 4000 + seed)
+mc_rep: true              # second scoring stream (4100 + seed) for Monte Carlo error
+eval_batch: 16
+cap_rows: 1024
+threads: 8
+allowance: 1.02           # ordinary-risk constraint: fixed and random ES <= 1.02 x B1
+delta: 0.01               # selection margin: validation ratios must be <= 1.02 - delta
+lambdas: [0.25, 0.5, 0.75]
+train_allowances: [1.02, 1.01]
+constant_step: 1.0e-4
+lookup: {tol: 1.0e-6, maxiter: 60}   # certified relative duality gap; multiplier iterations
+content_gate: {width: 16, hidden: 32, lr: 1.0e-3, batch_images: 16, imitate_epochs: 1, epochs: 2, rho: 10.0, holdout_frac: 0.25}
+streams: {search: 3000, score: 4000, score_rep: 4100, eval_random: 5000, gate_fit: 9000, mix_coin: 9100,
+          gate_init: 9200, gate_order: 9300, crossfit: 9400, fit_rows: 9500,
+          gate_holdout: 9600}

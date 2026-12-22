@@ -1,0 +1,30 @@
+# Preregistered pilot (frozen before any test-set evaluation).
+datasets: [synthetic, redwine]
+seeds: [1, 2, 3]
+device: cpu
+threads: 4
+patch_sets: [runtime]          # upstream + minimal runtime fixes only; numerical patch NOT applied
+model:                         # upstream defaults (main.py / appendix D.1)
+  latent_dim: 64
+  beta: 0.1
+  step: 0.1
+  prior_var: 0.1
+  threshold: 1.0e-8
+  lr: 0.002
+  weight_decay: 0.001
+  batch_size: 64               # upstream 1024 gives only 1-2 updates/epoch here; chosen on validation (results/warmup_check*)
+warmup_epochs: 1000            # upstream epochs, upstream objective, no shuffling
+val_every_warmup: 100
+arms: [B0, B0S, B1, B2, B3, P]
+ft_epochs: 40
+ft_batch_size: 64
+val_every_ft: 5
+budget: 1                      # attacker hides exactly one extra context feature
+tau: 0.1                       # variance floor for J_conf, standardized units
+lambda: 1.0                    # weight of 0.5 * fair prior-predictive CRPS on target
+mine_draws: 8                  # CRN latent/quantile draws for training-time mask mining
+train_draws: 8                 # draws for the differentiable fair CRPS term
+search_draws: 16               # evaluation attack search
+search_draws_check: 64         # stability check of attack search
+eval_draws: 1000               # fresh, independent final-evaluation draws
+eval_part: test

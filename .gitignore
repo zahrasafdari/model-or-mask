@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+.conda/
+.venv/
+
+# downloaded or generated, never committed
+data/
+third_party/
+build/
+*.pt
+*.npz
+*.npy
+results/**/logs/
+results/**/eval_chunk_*.npz

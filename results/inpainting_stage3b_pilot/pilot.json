@@ -1,0 +1,233 @@
+{
+  "what": "Stage 3b pilot (validation only): choice of lambda_arm.B3",
+  "seed": 101,
+  "config": {
+    "seeds": [
+      4,
+      5,
+      6
+    ],
+    "n_train": 20000,
+    "gate_identity_frac": 0.2,
+    "n_fit": 4000,
+    "n_val": 4000,
+    "n_test": 4000,
+    "batch_size": 16,
+    "warmup_epochs": 20,
+    "arm_epochs": 5,
+    "arms": [
+      "B0",
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "lambda": 1.0,
+    "lambda_arm": {
+      "B3": null
+    },
+    "tau": 0.1,
+    "s_train": 8,
+    "n_cand": 8,
+    "s_mine": 8,
+    "stability": {
+      "seeds": [
+        4
+      ],
+      "n_images": 256,
+      "cheap_draws": [
+        8,
+        16
+      ],
+      "ref_draws": 64
+    },
+    "s_search": 16,
+    "s_score": 200,
+    "mc_rep": true,
+    "eval_batch": 16,
+    "cap_rows": 1024,
+    "lpips": true,
+    "threads": 8,
+    "s_fit": 16,
+    "fit_estimator": "fair",
+    "allowance": 1.02,
+    "delta": 0.01,
+    "lambdas": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "train_allowances": [
+      1.02,
+      1.01
+    ],
+    "constant_step": 0.0001,
+    "lookup": {
+      "tol": 1e-06,
+      "maxiter": 60
+    },
+    "content_gate": {
+      "width": 32,
+      "hidden": 64,
+      "lr": 0.001,
+      "batch_images": 32,
+      "imitate_epochs": 5,
+      "epochs": 30,
+      "rho": 100.0,
+      "holdout_frac": 0.2,
+      "imitate_space": "logit",
+      "imitate_clip": 0.01,
+      "dead_saturated_share": 0.99
+    },
+    "bootstrap": {
+      "n": 2000,
+      "level": 0.95
+    },
+    "mc_rule_max_ratio": 0.5,
+    "s3": {
+      "lambda": 0.5,
+      "noninferiority_rel": 0.005
+    },
+    "manipulation_min_cost": 0.05,
+    "pilot": {
+      "seed": 101,
+      "lambdas": [
+        2.0,
+        4.0
+      ]
+    },
+    "streams": {
+      "search": 3000,
+      "score": 4000,
+      "score_rep": 4100,
+      "eval_random": 5000,
+      "mine": 6000,
+      "train_noise": 7000,
+      "stability_ref": 8000,
+      "stability_cheap": 8100,
+      "stability_cand": 8200,
+      "gate_fit": 9000,
+      "mix_coin": 9100,
+      "gate_init": 9200,
+      "gate_order": 9300,
+      "crossfit": 9400,
+      "gate_holdout": 9600,
+      "bootstrap": 9800,
+      "subset_identity": 9900,
+      "subset_expert": 9910,
+      "subset_gate": 9920,
+      "subset_val": 9930,
+      "subset_test": 9940
+    }
+  },
+  "config_path": "configs/inpainting_stage3b.yaml",
+  "config_sha256": "4247e74ee7b3218e4fa383ac9ba10358d349cffc7d8f3d7dd559f9ce8cd33fd7",
+  "src_sha256": {
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/adaptive_mixture.py": "da09b4b51bb02929d010270e71fc3774dd40a0c9c390aa1ea09290abb073bacd",
+    "src/attacks.py": "7b7190f63a9ff08a16ecaa068e1a8fda7350ea4f312dd184e8d9de9949e7361f",
+    "src/data.py": "1141f9da3a4ce0de388fd2aaa1db58b534d974b1670a539cec70ea8c1af5d77b",
+    "src/energy_scores.py": "9e444a611af400a8de10469b812cb36ce0caae3e877885f79e866629d58f5756",
+    "src/evaluate.py": "6f9c3657f65e7a456a8b77525691ed479837d3e1f7baf3eb1f8f8257e93b668f",
+    "src/image_data.py": "399b9c754afcdc4658a33a392eabc372bf8dffa0f77be8ffdc20259570c8f037",
+    "src/inpaint_core.py": "07794bb570d214c4eddc645326ea8ce45fa10144a0b6f8f92d0d5c3221a51eb9",
+    "src/inpaint_eval.py": "5b7daa8f4d8c230c3969da91a113e0f9ceb0303500ba9a832c2daa95f022ae9a",
+    "src/inpaint_stage3.py": "6488621357ee201f69a41ec1cb735a0f6a5356197d5bc661529ff2c0bf76613e",
+    "src/inpaint_train.py": "bd68fa6457a63e6bc902552ceece959b61f695d1d022fc1b7719986ac089e01a",
+    "src/mask_mixture.py": "c3342d274a250fa36e7172976a4be9c9ede04e39bd71fa597471a1ebd0d441c5",
+    "src/masks.py": "6228b75a725b404497bb1bf9c6dd9173ebd8a2a5d26dcd43afac27e9337b5bdd",
+    "src/oracle.py": "312a1de29c05db6c1919039dd3ca24b57b8c0a66cc10d0bf3d4c49c5374d7bf0",
+    "src/patch_gates.py": "af3cc56e373f0057bcdb2f00a014e6d4b4d5b1baa8ff93663d4ccd67120ef147",
+    "src/patch_masks.py": "2525c796f525fb65f7a75ff7b35d0b294368c2521d579a932e51da426f0855f8",
+    "src/pipeline.py": "d8dbf8c319447ffaa46b1e99dfd9be03f308740e394ccdfe738f07a1e64607cf",
+    "src/scores.py": "160e5780d250b643f648da01ebe56e0eb58444eb5e668360caa9e810531f719b",
+    "src/train.py": "42e8d65742beb115f954b574e4a922fe0a60b74a5735fff0c7ddf1eba5ad9332",
+    "src/upstream.py": "a1da0b3872a13a69b1ec32225768f63e611a979c6ab8e1192704bb89bf9557e5",
+    "src/uvae_adapter.py": "1e0e9709ed6207d50c3f4109b9604bbcb39cc51e4ba131138217a9085f3db4fd",
+    "src/vaeac_adapter.py": "b3eccbfa47f0ca20c552803c41ea5577b1728f6e7f8f309520ac2d7cd8b58569",
+    "src/vaeac_celeba64.py": "c71eb07a3b2d99b7fd9ea4c8279ae5b7d7fbae30fed53accc4e6f150e2477d37",
+    "src/vaeac_upstream.py": "7a1e6ee35be50ff0c178112c559a7c71cbb53669fbc92a1d5e844713c6aaf083"
+  },
+  "scripts_sha256": {
+    "scripts/run_inpainting_stage3b.py": "3f95506279584f0cde6494fbe148e1823cb2cb4c04281182bb866674dfa340eb",
+    "scripts/freeze_inpainting_stage3b.py": "3e3bc694da8a86460c30dc0fe4400488a76dcb3760f5ede968cfee1e2966162a",
+    "scripts/stage3b_lib.py": "37b069985c142310050ed8f59a61aa43c97155c96b77fb1381367b7143366651",
+    "scripts/pilot_inpainting_stage3b.py": "160a5e836d23a310664677a32ee06f5b411c4f4fa3aa20b4eacffbd59867bd4b"
+  },
+  "data": {
+    "images_npy_sha256": "09d9c88a3109894571db037b33941d7629625dec09ebad21dd8465bc4768ae87",
+    "identity_file_sha256": "c6143857c3e2630ac2da9f782e9c1232e5e59be993a9d44e8a7916c78a6158c0"
+  },
+  "n_train": 20000,
+  "n_val": 4000,
+  "n_val_identities": 1054,
+  "n_excluded_test_identities": 4138,
+  "subset_hashes": {
+    "expert_train_images": "d9dcfac4dc84715b",
+    "val_images": "f3edad91171a8055",
+    "expert_train_identities": "797fa8ef01360b20",
+    "val_identities": "d21a2f79f88b374c"
+  },
+  "rows": [
+    {
+      "lambda_b3": 2.0,
+      "b3_val_fixed_ratio": 1.0874476488350064,
+      "b3_val_random_ratio": 1.0407987640994008,
+      "b3_val_cost": 0.08744764883500644,
+      "b3_val_worst_ratio": 0.8890405055304679
+    },
+    {
+      "lambda_b3": 4.0,
+      "b3_val_fixed_ratio": 1.0970717717666112,
+      "b3_val_random_ratio": 1.0698075468511339,
+      "b3_val_cost": 0.09707177176661119,
+      "b3_val_worst_ratio": 0.8858086160972044
+    }
+  ],
+  "choice": {
+    "lambda_b3": 2.0,
+    "reached_min_cost": true
+  },
+  "min_cost": 0.05,
+  "val_table_es": {
+    "B1": {
+      "fixed": 1.1792576313018799,
+      "random": 1.298675537109375,
+      "worst_score": 4.318459987640381
+    },
+    "B3_lam2.0": {
+      "fixed": 1.2823809385299683,
+      "random": 1.351659893989563,
+      "worst_score": 3.8392858505249023
+    },
+    "B3_lam4.0": {
+      "fixed": 1.2937302589416504,
+      "random": 1.389332890510559,
+      "worst_score": 3.825329065322876
+    }
+  },
+  "device": "cuda",
+  "gpu": "NVIDIA L40S",
+  "torch": "2.14.1+cu130",
+  "python": "3.11.18",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "upstream_url": "https://github.com/tigvarts/vaeac",
+  "upstream_commit": "80110ba55ed6b6362ddeea988980c007bb4f23f9",
+  "upstream_pinned": "80110ba55ed6b6362ddeea988980c007bb4f23f9",
+  "upstream_license": "MIT License, Copyright (c) 2020 Oleg Ivanov",
+  "patch_sets": [
+    "runtime"
+  ],
+  "patch_sha256": "1b4c7f0a7bff47abaf122e1f3f84a7bee59bc18620b35916e70c2640170b0455",
+  "tf32": {
+    "matmul": false,
+    "cudnn": false
+  },
+  "timing": {
+    "train_W": 2095.7238108236343,
+    "train_B1": 656.0061815530062,
+    "train_B3_lam2.0": 1110.2663184804842,
+    "train_B3_lam4.0": 1119.0519419815391
+  },
+  "wall_seconds": 7111.698812692426,
+  "threat_model": "oracle-knowledge white-box attacker; upper-bound stress test"
+}

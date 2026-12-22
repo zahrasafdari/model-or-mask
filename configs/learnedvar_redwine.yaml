@@ -1,0 +1,35 @@
+# Red-wine comparison of B1/B2/B3/P on the learned-prior-variance U-VAE. Frozen before running (see .sha256).
+datasets: [redwine]               # target alcohol; quality excluded; dedup; 60/20/20 seed splits (as pilot)
+seeds: [1, 2, 3]
+device: cpu
+threads: 4
+patch_sets: [runtime, numerical, model]   # + inverse-quantile fix + learned context-dependent prior variance
+model:                         # upstream defaults (main.py / appendix D.1)
+  latent_dim: 64
+  beta: 0.1
+  step: 0.1
+  prior_var: 0.1
+  threshold: 1.0e-8
+  lr: 0.002
+  weight_decay: 0.001
+  batch_size: 64               # upstream 1024 gives only 1-2 updates/epoch here; chosen on validation (results/warmup_check*)
+warmup_epochs: 1000            # upstream epochs, upstream objective, no shuffling
+val_every_warmup: 100
+arms: [B1, B2, B3, P]
+ft_epochs: 40
+ft_batch_size: 64
+val_every_ft: 5
+budget: 1                      # attacker hides exactly one extra context feature
+tau: 0.1                       # variance floor for J_conf, standardized units
+lambda: 1.0                    # weight of 0.5 * fair prior-predictive CRPS on target
+mine_draws: 64                 # chosen from results/diag_uncertainty/mining_stability_v3_train.csv (train rows; 8 gave ~10% regret)
+train_draws: 8                 # draws for the differentiable fair CRPS term
+search_draws: 256              # evaluation attack search (pilot: 16)
+search_draws_check: 1024       # stability check of evaluation search (pilot: 64)
+eval_draws: 4096               # fresh final-evaluation draws (pilot: 1000)
+eval_part: test
+# Post-run evaluation (scripts/mask_audit.py defaults; recorded here before running):
+#   all eligible single-feature deletions (10); worst deletion selected with 1024 search draws
+#   (seed 8200+seed) and scored with independent 4096 draws (seed 4000+seed); uniform mean over
+#   deletions; identical-mask comparisons with every arm as mask source; paired record bootstrap,
+#   2000 resamples, seed 876+seed. No tau tuning, recalibration or expansion based on test results.

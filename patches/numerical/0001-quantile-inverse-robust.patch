@@ -1,0 +1,23 @@
+--- a/modules/model.py	2026-10-08 17:54:49
++++ b/modules/model.py	2026-10-08 17:54:49
+@@ -106,14 +106,14 @@
+             delta_ - self.delta > 0,
+             delta_ - self.delta,
+             torch.zeros(()).to(self.device))
+-        mask = gamma[j] + (beta[j] * delta_.unsqueeze(2)).sum(dim=-1).squeeze(0).t()
+-        mask = torch.where(
+-            mask <= x, 
+-            mask, 
+-            torch.zeros(()).to(self.device)).type(torch.bool).type(torch.float)
++        knots = gamma[j] + (beta[j] * delta_.unsqueeze(2)).sum(dim=-1).squeeze(0).t()
++        mask = (knots <= x).type(torch.float) # [numerical patch] exact-zero knots are kept
+         alpha_tilde = x - gamma[j]
+         alpha_tilde += (mask * beta[j] * self.delta).sum(dim=1, keepdims=True)
+-        alpha_tilde /= (mask * beta[j]).sum(dim=1, keepdims=True) + self.config["threshold"]
++        # [numerical patch] slope sums are >= 0 mathematically; clamp float cancellation
++        alpha_tilde /= (mask * beta[j]).sum(dim=1, keepdims=True).clamp_min(0) + self.config["threshold"]
++        # [numerical patch] targets at/above Q(1) invert to alpha = 1
++        alpha_tilde = torch.where(x >= knots[:, -1:], torch.ones_like(alpha_tilde), alpha_tilde)
+         alpha_tilde = torch.clip(alpha_tilde, self.config["threshold"], 1) # numerical stability
+         return alpha_tilde
+ 

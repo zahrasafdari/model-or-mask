@@ -1,0 +1,53 @@
+# Validation-only feasibility pilot: probabilistic mixture F_w = (1-w) F_B1 + w F_B3 and observable gates.
+# Frozen before any validation result of this experiment was computed (hash in .sha256).
+# Exploratory: the motivating B1/B3 trade-off came from earlier TEST results; nothing here is preregistered
+# confirmatory evidence, and the test split is NOT evaluated in this experiment.
+source_run: results/learnedvar_redwine          # experts + saved splits/scalers; config e6996a85...
+dataset: redwine
+target: alcohol                                  # verified from saved config/manifest: 10 eligible context features
+patch_sets: [runtime, numerical, model]          # learned context-dependent prior variance + inverse-quantile fix
+experts: {F0: B1, F1: B3}                        # B1 random deletion, B3 CRPS-targeted mining
+seeds_planned: [1, 2, 3]                         # seeds 2-3 only if the Stage B continuation rule passes on seed 1
+per_seed:
+  1: {B1: 15a2b907f2775efd1bff2d7035726ae68dff329f2d08e9974b0f9a54f3fc8019, B3: 9c5667e72c84ec354acf45f70efdfef543564b97ea286450c852e68a73be281d, split_train: cd577a2b27b47193, split_val: 695019e3f4918db2, split_test: 3a2c47a8e100f599}
+  2: {B1: 2d6e84a24c197a6aab33b311908aed633b033b12c74876a203b98b0eca1fe4bc, B3: 0aa6ce49fefedb3317fc18f4df513ff4033126d580e442e845a60b687c9e95dc, split_train: a0652f02729268e8, split_val: 72125a0ade291ffd, split_test: f20af8699359e81b}
+  3: {B1: 9fff386a118f10dbc6bca590f8382581d009894d17ecbf27bf8404f9b74e17c2, B3: 85c84ecf03679e8d26739181f5591a8096f3cf9fb6168ad2d8278eafa82bd0ef, split_train: ec1a9b73f2d54266, split_val: de1114e06430c1b4, split_test: 0839f19bb2febe38}
+budget: 1                                        # exactly one extra deletion; no feature acquisition
+tau: 0.1                                         # existing confidence-objective floor (not tuned)
+weight_grid: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+draws:
+  train_loss: 256      # empirical-distribution CRPS terms for gate training (training rows only)
+  gate_features: 256   # frozen per-input expert moments used as Gcontext inputs
+  diag_select: 1024    # target-informed weight choice of the inaccessible diagnostic selector
+  search: 1024         # adaptive deletion search against each final predictor
+  score: 4096          # fresh draws for reported scores (fair CRPS)
+streams:               # base seeds; draws keyed by (stream, expert, dataset row id)
+  set1: {diag_select: 13, search: 14, score: 15}
+  set2: {diag_select: 23, search: 24, score: 25}   # independent Monte Carlo repeat on the same rows
+  train_loss: 11
+  gate_features: 12
+  stability: {a: 31, b: 32, ref: 33}
+stability_check:       # before the screen, fixed small TRAINING subset (first 64 saved train row ids)
+  rows: 64
+  rule: "if |R_worst(stream a) - R_worst(stream b)| at 256 draws exceeds 0.005 for any grid w, double train_loss draws and record why"
+ordinary_risk_allowance: 1.02                    # benign and uniform-deletion CRPS each <= 1.02 x B1 (same streams)
+stage_A_rule: >-
+  Continue only if the target-informed diagnostic selector (feasible under both allowances) improves
+  worst-deletion CRPS over the best feasible constant mixture by at least max(0.005, 0.01 x that constant's
+  worst-deletion CRPS), in BOTH independent stream sets (best feasible constant re-determined in each set).
+stage_B:
+  gates: [Gmask, Gcontext]
+  gcontext_inputs: [sanitized_values, mask, expert_means, expert_log_sds]   # fixed; no other feature sets
+  hidden: 32
+  optimizer: {name: adam, lr: 0.001, weight_decay: 0.0001, batch_size: 64, epochs: 100}
+  lambdas: [0.25, 0.5, 0.75]
+  loss: "(1-lambda)*(0.5*R_benign + 0.5*R_uniform) + lambda*R_worst  (full mixture CRPS, empirical terms, all 10 deletions)"
+  init: "constant w minimizing the same lambda loss on training rows over weight_grid, clipped to [0.02, 0.98]"
+  checkpoints: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]   # no early stopping
+  selection: "per gate class: min set-1 validation worst-deletion CRPS subject to both allowances (set 1)"
+  reporting: "set-2 streams (independent of all selection draws); set 1 also shown"
+  continuation_rule: >-
+    Run seeds 2-3 only if some selected gate is feasible in both sets and beats the best feasible constant
+    on worst-deletion CRPS in both sets, with the smaller improvement exceeding the absolute difference
+    between the two sets' improvements.
+bootstrap: {replicates: 2000, seed: "876 + seed", unit: validation record, scope: "conditional on models, selection and masks"}

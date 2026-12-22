@@ -1,0 +1,11 @@
+{
+ "frozen_at": "2026-12-21 13:50:07 +0300",
+ "status": "exploratory, post-hoc",
+ "files": {
+  "docs/stage4_decomposition_plan.md": "ba37c051881260a222e0919aeffb5474e2ec609b116f1b2cc3960998278c2f94",
+  "scripts/run_stage4_decomp.py": "95c30c50ab85414d3f2772c52d7c782c9978b9e392312c129d606e54d3913adf",
+  "scripts/analyze_stage4_decomp.py": "404353c69c49526c90bc7beb589692d6595f815c29b51bdc2aca9ac9e9f1de5e",
+  "scripts/launch_stage4_decomp.sh": "9a547e6d99c3b79fd8fb0ad2413e7d176ebf604f699ec45c19be3d0bce87a423"
+ },
+ "stage4_frozen_json_sha256": "f3957dfb6f3184bc49831535338bc5b2789cea04805bff58f84c1f24e98e9a73"
+}

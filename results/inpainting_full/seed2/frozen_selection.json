@@ -1,0 +1,42 @@
+{
+  "seed": 2,
+  "selected": {
+    "constant": "B1",
+    "lookup": "lookup_con1.02",
+    "content": "content_lam0.75",
+    "any": "content_lam0.75"
+  },
+  "zero_margin_selected": {
+    "constant": "constant_con1.01",
+    "lookup": "lookup_con1.02",
+    "content": "content_lam0.75",
+    "any": "content_lam0.75"
+  },
+  "fallback": {
+    "constant": true,
+    "lookup": false,
+    "content": false,
+    "any": false
+  },
+  "hashes": {
+    "validation_selection.json": "40594cd5f508f831ae12898c9a2d071ffb7713fd69ff001449f4e459521c8524",
+    "val_search_terms.npz": "55b148a9365412a869a7e60d8b803011dfb05499adb4e37acb9325762ce77ef5",
+    "weights_val.npz": "dd5a2e779fa229e95bfe6bae8b9670a29958faf2a6e873fb3bbea79a73b93d50",
+    "eval_val.npz": "a8f934c916818a1f8888a61218ddaa3a60c0bb0f79e9547d516a20e4cdddd360",
+    "fit_terms.npz": "a228f72f04b442983fc4f162475284e15e089c14089c222f19defee3230cb5ae",
+    "gates/constant_lookup.json": "a385efaf37283d3cbb8a52dc6c8e77c4d882dda677041ba1ab602e25a43e90eb",
+    "gates/projections.json": "e2ed0b358323d661ced972aaeef94bb804a8617e360547f02f2df0be7b07e48b",
+    "gates/content_lam0.25.pt": "18ec39ee51567714abb61549be3356b871ada38c741ad8d1cb01d054e8b1358e",
+    "gates/content_lam0.5.pt": "815fc9e338ffcd3278569296d0cee66fa2197d191673148f84c676a4e7f1394b",
+    "gates/content_lam0.75.pt": "70404d50ee493d9b698bdbc1dfe19bf249903fc3e0b9a26e68a33dc53fe2a89d",
+    "gates/content_con1.02.pt": "1adbe1b0ff39593764b26ab0a3b34ab900481836f16405595df291d4be986324",
+    "gates/content_con1.01.pt": "93c279ba2ea8dc942dd628308b00d11ea0b9c31235620aff782debd1004c8d4b",
+    "checkpoints/W.pt": "72a6f76f87cb23ce8fca2b3cc1b201b45bf635815c7a97e936168ff03dd8062a",
+    "checkpoints/B0.pt": "0e4fc40f296fc45b8b7d41e03083e19557f77f81e5c2dbc0dea99aaf9cfe54b9",
+    "checkpoints/B1.pt": "c3c0a219c9dbd2140e21466d9643f554094116c58c27c4a58df0448da3f6358e",
+    "checkpoints/B2.pt": "c5f9eee421f802859074408795c6a4ca4968618f8862929d6a0fd31548d6e8fc",
+    "checkpoints/B3.pt": "6f63e250cdfd8d1e7a5a4cb8c3c2c7fda860bf2293e4acd801c8ddcc4c5e4626"
+  },
+  "frozen_protocol_sha256": "c7d4a35c819ab73fa9258b38f778c47ef40940dd038ba64854b2f2329f49bdd8",
+  "frozen_at": "2026-11-08T10:10:01"
+}

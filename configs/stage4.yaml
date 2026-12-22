@@ -1,0 +1,23 @@
+# Stage 4 (docs/stage4_protocol.md): worst-position score and widening-only baselines, on never-used people.
+seeds: [1, 2, 3, 4, 5, 6]
+stage_of_seed:              # where each seed's trained models, subsets and frozen selection live
+  1: {config: configs/inpainting_full.yaml, frozen: configs/inpainting_full.frozen.json, dir: results/inpainting_full/seed1}
+  2: {config: configs/inpainting_full.yaml, frozen: configs/inpainting_full.frozen.json, dir: results/inpainting_full/seed2}
+  3: {config: configs/inpainting_full.yaml, frozen: configs/inpainting_full.frozen.json, dir: results/inpainting_full/seed3}
+  4: {config: configs/inpainting_stage3b.yaml, frozen: configs/inpainting_stage3b.frozen.json, dir: results/inpainting_stage3b/seed4}
+  5: {config: configs/inpainting_stage3b.yaml, frozen: configs/inpainting_stage3b.frozen.json, dir: results/inpainting_stage3b/seed5}
+  6: {config: configs/inpainting_stage3b.yaml, frozen: configs/inpainting_stage3b.frozen.json, dir: results/inpainting_stage3b/seed6}
+out: results/stage4_worst_position
+max_images_per_person: 5
+n_fit_images: 500
+s_search: 16
+s_score: 200
+s_fit: 64
+scale_grid: {start: 0.80, stop: 2.50, step: 0.05}
+level: 0.9
+batch: 8                    # images per sampling batch (x 64 positions)
+cap_rows: 2048              # rows x draws per forward pass (Stage 3 used 1024)
+chunk_images: 256           # resumable output chunks
+streams: {search: 21000, score: 22000, mix_coin: 23000, fit: 24000, bootstrap: 26000, choose_eval: 31000, choose_fit: 32000}
+bootstrap: {n: 2000, level: 0.95}
+hypotheses: {h1_gap_points: 5.0, h2_share: 0.5, h3_share: 0.5}

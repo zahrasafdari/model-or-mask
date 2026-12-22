@@ -1,0 +1,45 @@
+# Diffusion pilot (EXPLORATORY; not part of the frozen Stage 3 / Stage 3b experiments).
+# Protocol: docs/diffusion_pilot_protocol.md. Code: scripts/diffusion_pilot_lib.py, scripts/run_diffusion_pilot.py.
+# Oracle-knowledge white-box attacker: an upper-bound stress test, not a realistic adversary.
+# Values marked "set before freeze" are chosen from the benchmark and the sampler pilot on DEVELOPMENT
+# images only, then frozen (configs/diffusion_pilot.frozen.json) before any evaluation image is sampled.
+
+model: {id: google/ddpm-ema-celebahq-256, revision: 4cb6117472e6e4f45c5afe606b101858c27c3802}
+precision: fp16            # UNet under autocast; scheduler arithmetic in fp32
+
+# ---- images: same CelebA images, crop and placements as Stage 3 seed 1 (matched VAEAC results)
+source: {stage3_config: configs/inpainting_full.yaml, seed: 1, vaeac_arm: B1}
+celeba_subdir: data/raw/celeba/celeba
+cache_subdir: data/processed/celeba64
+n_dev: 8                   # development images: seed 1 VALIDATION subset, one per identity
+eval_order_len: 512        # pre-declared random order of seed 1 TEST images, one per identity
+fixed_placement: 27
+
+# ---- sampler pilot on development images (Phase B)
+sampler_candidates:
+  A: {steps: 50, jump_length: 10, jump_n_sample: 1, eta: 1.0}
+  B: {steps: 50, jump_length: 10, jump_n_sample: 1, eta: 0.0}
+  C: {steps: 50, jump_length: 5, jump_n_sample: 3, eta: 1.0}
+  D: {steps: 100, jump_length: 10, jump_n_sample: 1, eta: 1.0}
+  REF: {steps: 250, jump_length: 10, jump_n_sample: 10, eta: 0.0}   # diffusers' documented RePaint setting
+sampler_pilot: {placements: [27, 0, 4], n_dev: 4, draws: 8, ref_draws: 4, max_ratio_to_ref: 1.05}
+# Rule (declared before running it): on the first n_dev development images x the 3 placements, use the
+# cheapest candidate (UNet evaluations per draw) whose mean dev ES is <= 1.05 x REF's; if none qualifies,
+# the candidate with the lowest dev ES. REF (~2,410 UNet evaluations per draw) gets ref_draws draws only
+# (the fair ES is unbiased for any number of draws >= 2). Measured throughput: ~62 UNet evaluations/s.
+
+# ---- main evaluation (set before freeze)
+sampler: C                 # chosen by the rule: dev ES 1.532 = 1.028 x REF (1.490); A 1.127, B 1.282, D 1.077
+n_eval: 64                 # maximum; the first n_eval images of the pre-declared evaluation order
+s_search: 8                # search draws per placement (common random numbers across the 64 placements)
+s_score: 32                # fresh scoring draws per regime (independent stream)
+mc_rep: false              # Monte Carlo error from split halves of the scoring draws instead (no 2nd pass)
+analysis_cutoff: "2026-11-30T00:30:00-05:00"   # images completed by then are analysed (stopping rule)
+batch: 32                  # measured: 1.24 draws/s at 32, 1.13 at 64 (50-step sampler, fp16 autocast)
+n_examples: 4              # qualitative figure: the first 4 evaluation images (pre-declared)
+
+# ---- analysis
+bootstrap: {n: 2000, level: 0.95}
+
+streams: {d_search: 13000, d_score: 14000, d_score_rep: 14100, d_dev: 15000, d_select: 16000, d_smoke: 17000,
+          eval_random: 5000, bootstrap: 9800}

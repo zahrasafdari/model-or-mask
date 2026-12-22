@@ -1,0 +1,17 @@
+--- a/modules/model.py	2026-10-08 19:51:49
++++ b/modules/model.py	2026-10-08 19:51:49
+@@ -50,10 +50,13 @@
+             nn.ELU(),
+             nn.Linear(self.hidden_dim, config["latent_dim"]), # only mean vector
+         ).to(device)
++        # [global-variance patch] learned log-variance shared by all contexts (no RNG used)
++        self.prior_logvar = nn.Parameter(
++            torch.full((config["latent_dim"],), float(np.log(config["prior_var"])), device=device))
+     
+     def get_prior(self, conditional_batch):
+         mean = self.prior(conditional_batch)
+-        logvar = (self.config["prior_var"] * torch.ones(mean.shape).to(self.device)).log()
++        logvar = self.prior_logvar.expand_as(mean) # [global-variance patch] context-independent
+         return mean, logvar
+     
+     def get_posterior(self, input):

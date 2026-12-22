@@ -1,0 +1,18 @@
+{
+  "note": "Diffusion pilot (exploratory) frozen before any evaluation image was sampled.",
+  "frozen_at": "2026-11-29T19:45:55+0300",
+  "model": {
+    "id": "google/ddpm-ema-celebahq-256",
+    "revision": "4cb6117472e6e4f45c5afe606b101858c27c3802"
+  },
+  "files": {
+    "docs/diffusion_pilot_protocol.md": "d59553e04e1fa25a7bdadff918d1f34b1c5ff43c24a31cbf0bb82352b9768f2d",
+    "configs/diffusion_pilot.yaml": "30dbabb989ca3e6acb6cf00e23012c72a1b1fb108c4c8ac3c9b529c1a0c62376",
+    "scripts/diffusion_pilot_lib.py": "c570343846ba5008bc7aadf520772681ef6f6b49021c7cda99c14940366455ca",
+    "scripts/run_diffusion_pilot.py": "ee8fc980e9e6bdd50a3ac5fdb2ea326555041456eb67bb52d383903b72bd851f",
+    "results/diffusion_pilot/data_manifest.json": "8b26e5003ee4866fabea90709d0672317c0b0cbd4ec2dd7e1d43d73d2a088e3f",
+    "results/diffusion_pilot/sampler_pilot.json": "21001cf5254d32a003e5cef7f796b087a5b46657653aef137f9962b05ef06e47",
+    "src/energy_scores.py": "9e444a611af400a8de10469b812cb36ce0caae3e877885f79e866629d58f5756",
+    "src/patch_masks.py": "2525c796f525fb65f7a75ff7b35d0b294368c2521d579a932e51da426f0855f8"
+  }
+}

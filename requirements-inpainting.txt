@@ -1,0 +1,4 @@
+# Additional pins for the inpainting port (installed with torch==2.14.1 and numpy==2.4.6 held fixed)
+gdown==6.4.2
+lpips==0.1.4
+torchvision==0.29.1

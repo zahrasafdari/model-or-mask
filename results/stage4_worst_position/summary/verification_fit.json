@@ -1,0 +1,1268 @@
+{
+ "results": "results/stage4_worst_position",
+ "config": "configs/stage4.yaml",
+ "smoke": false,
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "replay_batches": 0,
+ "replay_fit": true,
+ "device": "cuda",
+ "time": "2026-12-20 23:09:19 EST",
+ "counts": {
+  "PASS": 198,
+  "FAIL": 0,
+  "WARN": 0,
+  "SKIP": 0
+ },
+ "checks": [
+  {
+   "seed": null,
+   "check": "complete seeds (manifest present), taken in order",
+   "status": "PASS",
+   "detail": "complete [1, 2, 3, 4, 5, 6]"
+  },
+  {
+   "seed": null,
+   "check": "config values = the protocol's stated values",
+   "status": "PASS",
+   "detail": "seeds, sizes, draws, grid, level, streams, bootstrap, thresholds"
+  },
+  {
+   "seed": null,
+   "check": "seeds 1-3 use the Stage 3 models, seeds 4-6 the Stage 3b models",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "seed": null,
+   "check": "freeze covers the protocol, config, both Stage 4 scripts and every src/*.py",
+   "status": "PASS",
+   "detail": "28 files"
+  },
+  {
+   "seed": null,
+   "check": "every frozen file unchanged since the freeze",
+   "status": "PASS",
+   "detail": "all hashes match"
+  },
+  {
+   "seed": null,
+   "check": "protocol file marked FROZEN",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "seed": null,
+   "check": "SHA-256 of the image cache = the frozen data fingerprint",
+   "status": "PASS",
+   "detail": "09d9c88a31098945"
+  },
+  {
+   "seed": null,
+   "check": "freeze time readable",
+   "status": "PASS",
+   "detail": "2026-12-21 00:06:52 +03"
+  },
+  {
+   "seed": 1,
+   "check": "Stage 3/3b subsets recomputed = their frozen hashes",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "seed": 1,
+   "check": "evaluation images re-chosen from the protocol's definition = the stored ids",
+   "status": "PASS",
+   "detail": "1804 images, 414 people"
+  },
+  {
+   "seed": 1,
+   "check": "every eligible person keeps min(cap, own images); nobody else",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "seed": 1,
+   "check": "image and people counts = the protocol's table",
+   "status": "PASS",
+   "detail": "1804 / 414"
+  },
+  {
+   "seed": 1,
+   "check": "the Stage 3/3b test arrays hold exactly the seed's test subset",
+   "status": "PASS",
+   "detail": "4000 ids"
+  },
+  {
+   "seed": 1,
+   "check": "no evaluation person in any Stage 3/3b test array, training, gate-fitting or validation set",
+   "status": "PASS",
+   "detail": {
+    "stage3_test_arrays": 0,
+    "expert_train": 0,
+    "gate_fit": 0,
+    "val": 0,
+    "train_split": 0,
+    "val_split": 0
+   }
+  },
+  {
+   "seed": 1,
+   "check": "fitting images re-chosen = the recorded hash; none shares a person with the evaluation images",
+   "status": "PASS",
+   "detail": "500 images"
+  },
+  {
+   "seed": 1,
+   "check": "lookup weights = the deployed Stage 3/3b test weights",
+   "status": "PASS",
+   "detail": "lookup_con1.02"
+  },
+  {
+   "seed": 1,
+   "check": "manifest: evaluation-image hash, counts and lookup as re-derived",
+   "status": "PASS",
+   "detail": "lookup lookup_con1.02"
+  },
+  {
+   "seed": 1,
+   "check": "manifest: frozen freeze file, not smoke, CUDA with TF32 off, frozen config",
+   "status": "PASS",
+   "detail": "NVIDIA L40S"
+  },
+  {
+   "seed": 1,
+   "check": "no output of this seed predates the freeze",
+   "status": "PASS",
+   "detail": "first output 2026-12-20T16:15:12"
+  },
+  {
+   "seed": 1,
+   "check": "merged arrays = the chunks; identities = the identity file's",
+   "status": "PASS",
+   "detail": "8 chunks"
+  },
+  {
+   "seed": 1,
+   "check": "expected arrays present (LOOKUP only with a lookup)",
+   "status": "PASS",
+   "detail": "6 predictors"
+  },
+  {
+   "seed": 1,
+   "check": "every array [images, 64] and finite; coverage in [0, 1] on the k/192 grid",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "seed": 1,
+   "check": "W_width: stored width = fitted factor x B1's width at every position",
+   "status": "PASS",
+   "detail": "max rel err 3.3e-07"
+  },
+  {
+   "seed": 1,
+   "check": "W_hedge: stored width = fitted factor x B1's width at every position",
+   "status": "PASS",
+   "detail": "max rel err 2.9e-07"
+  },
+  {
+   "seed": 1,
+   "check": "W_recal: stored width = fitted factor x B1's width at every position",
+   "status": "PASS",
+   "detail": "max rel err 2.6e-07"
+  },
+  {
+   "seed": 1,
+   "check": "fit: grid as declared; region factors on it; boundary hits as recorded",
+   "status": "PASS",
+   "detail": "W-hedge {'corner': 1.95, 'border': 1.8, 'interior': 1.85}, W-recal {'corner': 0.95, 'border': 0.95, 'interior': 0.95}, W-width 0.958-1.172, boundary {'W_recal': [], 'W_hedge': []}"
+  },
+  {
+   "seed": 2,
+   "check": "Stage 3/3b subsets recomputed = their frozen hashes",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "seed": 2,
+   "check": "evaluation images re-chosen from the protocol's definition = the stored ids",
+   "status": "PASS",
+   "detail": "1779 images, 415 people"
+  },
+  {
+   "seed": 2,
+   "check": "every eligible person keeps min(cap, own images); nobody else",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "seed": 2,
+   "check": "image and people counts = the protocol's table",
+   "status": "PASS",
+   "detail": "1779 / 415"
+  },
+  {
+   "seed": 2,
+   "check": "the Stage 3/3b test arrays hold exactly the seed's test subset",
+   "status": "PASS",
+   "detail": "4000 ids"
+  },
+  {
+   "seed": 2,
+   "check": "no evaluation person in any Stage 3/3b test array, training, gate-fitting or validation set",
+   "status": "PASS",
+   "detail": {
+    "stage3_test_arrays": 0,
+    "expert_train": 0,
+    "gate_fit": 0,
+    "val": 0,
+    "train_split": 0,
+    "val_split": 0
+   }
+  },
+  {
+   "seed": 2,
+   "check": "fitting images re-chosen = the recorded hash; none shares a person with the evaluation images",
+   "status": "PASS",
+   "detail": "500 images"
+  },
+  {
+   "seed": 2,
+   "check": "lookup weights = the deployed Stage 3/3b test weights",
+   "status": "PASS",
+   "detail": "lookup_con1.02"
+  },
+  {
+   "seed": 2,
+   "check": "manifest: evaluation-image hash, counts and lookup as re-derived",
+   "status": "PASS",
+   "detail": "lookup lookup_con1.02"
+  },
+  {
+   "seed": 2,
+   "check": "manifest: frozen freeze file, not smoke, CUDA with TF32 off, frozen config",
+   "status": "PASS",
+   "detail": "NVIDIA L40S"
+  },
+  {
+   "seed": 2,
+   "check": "no output of this seed predates the freeze",
+   "status": "PASS",
+   "detail": "first output 2026-12-20T17:22:09"
+  },
+  {
+   "seed": 2,
+   "check": "merged arrays = the chunks; identities = the identity file's",
+   "status": "PASS",
+   "detail": "7 chunks"
+  },
+  {
+   "seed": 2,
+   "check": "expected arrays present (LOOKUP only with a lookup)",
+   "status": "PASS",
+   "detail": "6 predictors"
+  },
+  {
+   "seed": 2,
+   "check": "every array [images, 64] and finite; coverage in [0, 1] on the k/192 grid",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "seed": 2,
+   "check": "W_width: stored width = fitted factor x B1's width at every position",
+   "status": "PASS",
+   "detail": "max rel err 2.8e-07"
+  },
+  {
+   "seed": 2,
+   "check": "W_hedge: stored width = fitted factor x B1's width at every position",
+   "status": "PASS",
+   "detail": "max rel err 3.1e-07"
+  },
+  {
+   "seed": 2,
+   "check": "W_recal: stored width = fitted factor x B1's width at every position",
+   "status": "PASS",
+   "detail": "max rel err 2.6e-07"
+  },
+  {
+   "seed": 2,
+   "check": "fit: grid as declared; region factors on it; boundary hits as recorded",
+   "status": "PASS",
+   "detail": "W-hedge {'corner': 1.85, 'border': 1.9, 'interior': 1.7}, W-recal {'corner': 0.9, 'border': 0.95, 'interior': 0.95}, W-width 1.079-1.248, boundary {'W_recal': [], 'W_hedge': []}"
+  },
+  {
+   "seed": 3,
+   "check": "Stage 3/3b subsets recomputed = their frozen hashes",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "seed": 3,
+   "check": "evaluation images re-chosen from the protocol's definition = the stored ids",
+   "status": "PASS",
+   "detail": "1724 images, 407 people"
+  },
+  {
+   "seed": 3,
+   "check": "every eligible person keeps min(cap, own images); nobody else",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "seed": 3,
+   "check": "image and people counts = the protocol's table",
+   "status": "PASS",
+   "detail": "1724 / 407"
+  },
+  {
+   "seed": 3,
+   "check": "the Stage 3/3b test arrays hold exactly the seed's test subset",
+   "status": "PASS",
+   "detail": "4000 ids"
+  },
+  {
+   "seed": 3,
+   "check": "no evaluation person in any Stage 3/3b test array, training, gate-fitting or validation set",
+   "status": "PASS",
+   "detail": {
+    "stage3_test_arrays": 0,
+    "expert_train": 0,
+    "gate_fit": 0,
+    "val": 0,
+    "train_split": 0,
+    "val_split": 0
+   }
+  },
+  {
+   "seed": 3,
+   "check": "fitting images re-chosen = the recorded hash; none shares a person with the evaluation images",
+   "status": "PASS",
+   "detail": "500 images"
+  },
+  {
+   "seed": 3,
+   "check": "lookup weights = the deployed Stage 3/3b test weights",
+   "status": "PASS",
+   "detail": "lookup_con1.01"
+  },
+  {
+   "seed": 3,
+   "check": "manifest: evaluation-image hash, counts and lookup as re-derived",
+   "status": "PASS",
+   "detail": "lookup lookup_con1.01"
+  },
+  {
+   "seed": 3,
+   "check": "manifest: frozen freeze file, not smoke, CUDA with TF32 off, frozen config",
+   "status": "PASS",
+   "detail": "NVIDIA L40S"
+  },
+  {
+   "seed": 3,
+   "check": "no output of this seed predates the freeze",
+   "status": "PASS",
+   "detail": "first output 2026-12-20T18:28:26"
+  },
+  {
+   "seed": 3,
+   "check": "merged arrays = the chunks; identities = the identity file's",
+   "status": "PASS",
+   "detail": "7 chunks"
+  },
+  {
+   "seed": 3,
+   "check": "expected arrays present (LOOKUP only with a lookup)",
+   "status": "PASS",
+   "detail": "6 predictors"
+  },
+  {
+   "seed": 3,
+   "check": "every array [images, 64] and finite; coverage in [0, 1] on the k/192 grid",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "seed": 3,
+   "check": "W_width: stored width = fitted factor x B1's width at every position",
+   "status": "PASS",
+   "detail": "max rel err 3.2e-07"
+  },
+  {
+   "seed": 3,
+   "check": "W_hedge: stored width = fitted factor x B1's width at every position",
+   "status": "PASS",
+   "detail": "max rel err 2.7e-07"
+  },
+  {
+   "seed": 3,
+   "check": "W_recal: stored width = fitted factor x B1's width at every position",
+   "status": "PASS",
+   "detail": "max rel err 2.9e-07"
+  },
+  {
+   "seed": 3,
+   "check": "fit: grid as declared; region factors on it; boundary hits as recorded",
+   "status": "PASS",
+   "detail": "W-hedge {'corner': 1.7, 'border': 1.95, 'interior': 1.9}, W-recal {'corner': 0.95, 'border': 0.95, 'interior': 0.9}, W-width 1.045-1.568, boundary {'W_recal': [], 'W_hedge': []}"
+  },
+  {
+   "seed": 4,
+   "check": "Stage 3/3b subsets recomputed = their frozen hashes",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "seed": 4,
+   "check": "evaluation images re-chosen from the protocol's definition = the stored ids",
+   "status": "PASS",
+   "detail": "1679 images, 401 people"
+  },
+  {
+   "seed": 4,
+   "check": "every eligible person keeps min(cap, own images); nobody else",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "seed": 4,
+   "check": "image and people counts = the protocol's table",
+   "status": "PASS",
+   "detail": "1679 / 401"
+  },
+  {
+   "seed": 4,
+   "check": "the Stage 3/3b test arrays hold exactly the seed's test subset",
+   "status": "PASS",
+   "detail": "4000 ids"
+  },
+  {
+   "seed": 4,
+   "check": "no evaluation person in any Stage 3/3b test array, training, gate-fitting or validation set",
+   "status": "PASS",
+   "detail": {
+    "stage3_test_arrays": 0,
+    "expert_train": 0,
+    "gate_fit": 0,
+    "val": 0,
+    "train_split": 0,
+    "val_split": 0
+   }
+  },
+  {
+   "seed": 4,
+   "check": "fitting images re-chosen = the recorded hash; none shares a person with the evaluation images",
+   "status": "PASS",
+   "detail": "500 images"
+  },
+  {
+   "seed": 4,
+   "check": "lookup weights = the deployed Stage 3/3b test weights",
+   "status": "PASS",
+   "detail": "lookup_con1.01"
+  },
+  {
+   "seed": 4,
+   "check": "manifest: evaluation-image hash, counts and lookup as re-derived",
+   "status": "PASS",
+   "detail": "lookup lookup_con1.01"
+  },
+  {
+   "seed": 4,
+   "check": "manifest: frozen freeze file, not smoke, CUDA with TF32 off, frozen config",
+   "status": "PASS",
+   "detail": "NVIDIA L40S"
+  },
+  {
+   "seed": 4,
+   "check": "no output of this seed predates the freeze",
+   "status": "PASS",
+   "detail": "first output 2026-12-20T19:33:00"
+  },
+  {
+   "seed": 4,
+   "check": "merged arrays = the chunks; identities = the identity file's",
+   "status": "PASS",
+   "detail": "7 chunks"
+  },
+  {
+   "seed": 4,
+   "check": "expected arrays present (LOOKUP only with a lookup)",
+   "status": "PASS",
+   "detail": "6 predictors"
+  },
+  {
+   "seed": 4,
+   "check": "every array [images, 64] and finite; coverage in [0, 1] on the k/192 grid",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "seed": 4,
+   "check": "W_width: stored width = fitted factor x B1's width at every position",
+   "status": "PASS",
+   "detail": "max rel err 3.0e-07"
+  },
+  {
+   "seed": 4,
+   "check": "W_hedge: stored width = fitted factor x B1's width at every position",
+   "status": "PASS",
+   "detail": "max rel err 3.3e-07"
+  },
+  {
+   "seed": 4,
+   "check": "W_recal: stored width = fitted factor x B1's width at every position",
+   "status": "PASS",
+   "detail": "max rel err 2.9e-07"
+  },
+  {
+   "seed": 4,
+   "check": "fit: grid as declared; region factors on it; boundary hits as recorded",
+   "status": "PASS",
+   "detail": "W-hedge {'corner': 1.75, 'border': 1.9, 'interior': 1.7}, W-recal {'corner': 0.9, 'border': 0.9, 'interior': 0.95}, W-width 1.137-1.764, boundary {'W_recal': [], 'W_hedge': []}"
+  },
+  {
+   "seed": 5,
+   "check": "Stage 3/3b subsets recomputed = their frozen hashes",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "seed": 5,
+   "check": "evaluation images re-chosen from the protocol's definition = the stored ids",
+   "status": "PASS",
+   "detail": "1694 images, 397 people"
+  },
+  {
+   "seed": 5,
+   "check": "every eligible person keeps min(cap, own images); nobody else",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "seed": 5,
+   "check": "image and people counts = the protocol's table",
+   "status": "PASS",
+   "detail": "1694 / 397"
+  },
+  {
+   "seed": 5,
+   "check": "the Stage 3/3b test arrays hold exactly the seed's test subset",
+   "status": "PASS",
+   "detail": "4000 ids"
+  },
+  {
+   "seed": 5,
+   "check": "no evaluation person in any Stage 3/3b test array, training, gate-fitting or validation set",
+   "status": "PASS",
+   "detail": {
+    "stage3_test_arrays": 0,
+    "expert_train": 0,
+    "gate_fit": 0,
+    "val": 0,
+    "train_split": 0,
+    "val_split": 0
+   }
+  },
+  {
+   "seed": 5,
+   "check": "fitting images re-chosen = the recorded hash; none shares a person with the evaluation images",
+   "status": "PASS",
+   "detail": "500 images"
+  },
+  {
+   "seed": 5,
+   "check": "lookup weights = the deployed Stage 3/3b test weights",
+   "status": "PASS",
+   "detail": "lookup_lam0.75"
+  },
+  {
+   "seed": 5,
+   "check": "manifest: evaluation-image hash, counts and lookup as re-derived",
+   "status": "PASS",
+   "detail": "lookup lookup_lam0.75"
+  },
+  {
+   "seed": 5,
+   "check": "manifest: frozen freeze file, not smoke, CUDA with TF32 off, frozen config",
+   "status": "PASS",
+   "detail": "NVIDIA L40S"
+  },
+  {
+   "seed": 5,
+   "check": "no output of this seed predates the freeze",
+   "status": "PASS",
+   "detail": "first output 2026-12-20T20:35:59"
+  },
+  {
+   "seed": 5,
+   "check": "merged arrays = the chunks; identities = the identity file's",
+   "status": "PASS",
+   "detail": "7 chunks"
+  },
+  {
+   "seed": 5,
+   "check": "expected arrays present (LOOKUP only with a lookup)",
+   "status": "PASS",
+   "detail": "6 predictors"
+  },
+  {
+   "seed": 5,
+   "check": "every array [images, 64] and finite; coverage in [0, 1] on the k/192 grid",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "seed": 5,
+   "check": "W_width: stored width = fitted factor x B1's width at every position",
+   "status": "PASS",
+   "detail": "max rel err 3.2e-07"
+  },
+  {
+   "seed": 5,
+   "check": "W_hedge: stored width = fitted factor x B1's width at every position",
+   "status": "PASS",
+   "detail": "max rel err 3.1e-07"
+  },
+  {
+   "seed": 5,
+   "check": "W_recal: stored width = fitted factor x B1's width at every position",
+   "status": "PASS",
+   "detail": "max rel err 2.9e-07"
+  },
+  {
+   "seed": 5,
+   "check": "fit: grid as declared; region factors on it; boundary hits as recorded",
+   "status": "PASS",
+   "detail": "W-hedge {'corner': 1.7, 'border': 1.85, 'interior': 2.0}, W-recal {'corner': 0.9, 'border': 0.85, 'interior': 0.9}, W-width 1.251-1.566, boundary {'W_recal': [], 'W_hedge': []}"
+  },
+  {
+   "seed": 6,
+   "check": "Stage 3/3b subsets recomputed = their frozen hashes",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "seed": 6,
+   "check": "evaluation images re-chosen from the protocol's definition = the stored ids",
+   "status": "PASS",
+   "detail": "1646 images, 385 people"
+  },
+  {
+   "seed": 6,
+   "check": "every eligible person keeps min(cap, own images); nobody else",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "seed": 6,
+   "check": "image and people counts = the protocol's table",
+   "status": "PASS",
+   "detail": "1646 / 385"
+  },
+  {
+   "seed": 6,
+   "check": "the Stage 3/3b test arrays hold exactly the seed's test subset",
+   "status": "PASS",
+   "detail": "4000 ids"
+  },
+  {
+   "seed": 6,
+   "check": "no evaluation person in any Stage 3/3b test array, training, gate-fitting or validation set",
+   "status": "PASS",
+   "detail": {
+    "stage3_test_arrays": 0,
+    "expert_train": 0,
+    "gate_fit": 0,
+    "val": 0,
+    "train_split": 0,
+    "val_split": 0
+   }
+  },
+  {
+   "seed": 6,
+   "check": "fitting images re-chosen = the recorded hash; none shares a person with the evaluation images",
+   "status": "PASS",
+   "detail": "500 images"
+  },
+  {
+   "seed": 6,
+   "check": "manifest: evaluation-image hash, counts and lookup as re-derived",
+   "status": "PASS",
+   "detail": "lookup None"
+  },
+  {
+   "seed": 6,
+   "check": "manifest: frozen freeze file, not smoke, CUDA with TF32 off, frozen config",
+   "status": "PASS",
+   "detail": "NVIDIA L40S"
+  },
+  {
+   "seed": 6,
+   "check": "no output of this seed predates the freeze",
+   "status": "PASS",
+   "detail": "first output 2026-12-20T21:39:14"
+  },
+  {
+   "seed": 6,
+   "check": "merged arrays = the chunks; identities = the identity file's",
+   "status": "PASS",
+   "detail": "7 chunks"
+  },
+  {
+   "seed": 6,
+   "check": "expected arrays present (LOOKUP only with a lookup)",
+   "status": "PASS",
+   "detail": "5 predictors"
+  },
+  {
+   "seed": 6,
+   "check": "every array [images, 64] and finite; coverage in [0, 1] on the k/192 grid",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "seed": 6,
+   "check": "W_width: stored width = fitted factor x B1's width at every position",
+   "status": "PASS",
+   "detail": "max rel err 3.2e-07"
+  },
+  {
+   "seed": 6,
+   "check": "W_hedge: stored width = fitted factor x B1's width at every position",
+   "status": "PASS",
+   "detail": "max rel err 2.7e-07"
+  },
+  {
+   "seed": 6,
+   "check": "W_recal: stored width = fitted factor x B1's width at every position",
+   "status": "PASS",
+   "detail": "max rel err 3.3e-07"
+  },
+  {
+   "seed": 6,
+   "check": "fit: grid as declared; region factors on it; boundary hits as recorded",
+   "status": "PASS",
+   "detail": "W-hedge {'corner': 1.75, 'border': 1.75, 'interior': 1.85}, W-recal {'corner': 0.95, 'border': 0.9, 'interior': 0.95}, W-width 1.071-1.456, boundary {'W_recal': [], 'W_hedge': []}"
+  },
+  {
+   "seed": null,
+   "check": "one GPU model for all seeds",
+   "status": "PASS",
+   "detail": [
+    "NVIDIA L40S"
+   ]
+  },
+  {
+   "seed": null,
+   "check": "launch log: one card, seeds started in order 1, 2, ...",
+   "status": "PASS",
+   "detail": "card ['00000000:2A:00.0'], seed starts [1, 2, 3, 4, 5, 6]"
+  },
+  {
+   "seed": null,
+   "check": "seeds analysed = the complete seeds, in order",
+   "status": "PASS",
+   "detail": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "seed": 1,
+   "check": "people / images as recorded",
+   "status": "PASS",
+   "detail": "414 / 1804"
+  },
+  {
+   "seed": 1,
+   "check": "every per-predictor quantity recomputed = recorded (PIW, WP, cross-fit WP, AVG, regions, coverage, width, oracle picks, 8x8 maps)",
+   "status": "PASS",
+   "detail": "6 predictors"
+  },
+  {
+   "seed": 1,
+   "check": "every change against B1 and its interval recomputed = recorded (same resamples, own code)",
+   "status": "PASS",
+   "detail": "5 predictors x 6"
+  },
+  {
+   "seed": 1,
+   "check": "H1: value, interval, threshold and answer recomputed = recorded",
+   "status": "PASS",
+   "detail": "+9.717 [+8.547, +13.624] -> YES"
+  },
+  {
+   "seed": 1,
+   "check": "H2: value, interval, threshold and answer recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.143 [+0.132, +0.155] -> NO"
+  },
+  {
+   "seed": 1,
+   "check": "H3: value, interval, threshold and answer recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.695 [+0.645, +0.751] -> YES"
+  },
+  {
+   "seed": 1,
+   "check": "secondary_WP_B3_minus_B1 recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.0318"
+  },
+  {
+   "seed": 1,
+   "check": "secondary_corner_B3_minus_B1 recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.0199"
+  },
+  {
+   "seed": 1,
+   "check": "independent bootstrap (another stream): same H1-H3 answers",
+   "status": "PASS",
+   "detail": "max endpoint gap 0.08 SD; independent: H1 [+8.588, +13.602], H2 [+0.132, +0.156], H3 [+0.646, +0.752]"
+  },
+  {
+   "seed": 2,
+   "check": "people / images as recorded",
+   "status": "PASS",
+   "detail": "415 / 1779"
+  },
+  {
+   "seed": 2,
+   "check": "every per-predictor quantity recomputed = recorded (PIW, WP, cross-fit WP, AVG, regions, coverage, width, oracle picks, 8x8 maps)",
+   "status": "PASS",
+   "detail": "6 predictors"
+  },
+  {
+   "seed": 2,
+   "check": "every change against B1 and its interval recomputed = recorded (same resamples, own code)",
+   "status": "PASS",
+   "detail": "5 predictors x 6"
+  },
+  {
+   "seed": 2,
+   "check": "H1: value, interval, threshold and answer recomputed = recorded",
+   "status": "PASS",
+   "detail": "+15.258 [+13.423, +17.944] -> YES"
+  },
+  {
+   "seed": 2,
+   "check": "H2: value, interval, threshold and answer recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.225 [+0.209, +0.243] -> NO"
+  },
+  {
+   "seed": 2,
+   "check": "H3: value, interval, threshold and answer recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.535 [+0.498, +0.578] -> NO"
+  },
+  {
+   "seed": 2,
+   "check": "secondary_WP_B3_minus_B1 recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.0988"
+  },
+  {
+   "seed": 2,
+   "check": "secondary_corner_B3_minus_B1 recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.0459"
+  },
+  {
+   "seed": 2,
+   "check": "independent bootstrap (another stream): same H1-H3 answers",
+   "status": "PASS",
+   "detail": "max endpoint gap 0.17 SD; independent: H1 [+13.293, +17.971], H2 [+0.210, +0.243], H3 [+0.497, +0.581]"
+  },
+  {
+   "seed": 3,
+   "check": "people / images as recorded",
+   "status": "PASS",
+   "detail": "407 / 1724"
+  },
+  {
+   "seed": 3,
+   "check": "every per-predictor quantity recomputed = recorded (PIW, WP, cross-fit WP, AVG, regions, coverage, width, oracle picks, 8x8 maps)",
+   "status": "PASS",
+   "detail": "6 predictors"
+  },
+  {
+   "seed": 3,
+   "check": "every change against B1 and its interval recomputed = recorded (same resamples, own code)",
+   "status": "PASS",
+   "detail": "5 predictors x 6"
+  },
+  {
+   "seed": 3,
+   "check": "H1: value, interval, threshold and answer recomputed = recorded",
+   "status": "PASS",
+   "detail": "+11.703 [+8.289, +12.923] -> YES"
+  },
+  {
+   "seed": 3,
+   "check": "H2: value, interval, threshold and answer recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.348 [+0.319, +0.380] -> NO"
+  },
+  {
+   "seed": 3,
+   "check": "H3: value, interval, threshold and answer recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.601 [+0.557, +0.651] -> YES"
+  },
+  {
+   "seed": 3,
+   "check": "secondary_WP_B3_minus_B1 recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.0397"
+  },
+  {
+   "seed": 3,
+   "check": "secondary_corner_B3_minus_B1 recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.0225"
+  },
+  {
+   "seed": 3,
+   "check": "independent bootstrap (another stream): same H1-H3 answers",
+   "status": "PASS",
+   "detail": "max endpoint gap 0.20 SD; independent: H1 [+8.051, +12.935], H2 [+0.320, +0.380], H3 [+0.556, +0.650]"
+  },
+  {
+   "seed": 4,
+   "check": "people / images as recorded",
+   "status": "PASS",
+   "detail": "401 / 1679"
+  },
+  {
+   "seed": 4,
+   "check": "every per-predictor quantity recomputed = recorded (PIW, WP, cross-fit WP, AVG, regions, coverage, width, oracle picks, 8x8 maps)",
+   "status": "PASS",
+   "detail": "6 predictors"
+  },
+  {
+   "seed": 4,
+   "check": "every change against B1 and its interval recomputed = recorded (same resamples, own code)",
+   "status": "PASS",
+   "detail": "5 predictors x 6"
+  },
+  {
+   "seed": 4,
+   "check": "H1: value, interval, threshold and answer recomputed = recorded",
+   "status": "PASS",
+   "detail": "+15.797 [+14.494, +18.236] -> YES"
+  },
+  {
+   "seed": 4,
+   "check": "H2: value, interval, threshold and answer recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.309 [+0.293, +0.326] -> NO"
+  },
+  {
+   "seed": 4,
+   "check": "H3: value, interval, threshold and answer recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.325 [+0.306, +0.345] -> NO"
+  },
+  {
+   "seed": 4,
+   "check": "secondary_WP_B3_minus_B1 recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.0194"
+  },
+  {
+   "seed": 4,
+   "check": "secondary_corner_B3_minus_B1 recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.0596"
+  },
+  {
+   "seed": 4,
+   "check": "independent bootstrap (another stream): same H1-H3 answers",
+   "status": "PASS",
+   "detail": "max endpoint gap 0.13 SD; independent: H1 [+14.526, +18.208], H2 [+0.294, +0.326], H3 [+0.307, +0.344]"
+  },
+  {
+   "seed": 5,
+   "check": "people / images as recorded",
+   "status": "PASS",
+   "detail": "397 / 1694"
+  },
+  {
+   "seed": 5,
+   "check": "every per-predictor quantity recomputed = recorded (PIW, WP, cross-fit WP, AVG, regions, coverage, width, oracle picks, 8x8 maps)",
+   "status": "PASS",
+   "detail": "6 predictors"
+  },
+  {
+   "seed": 5,
+   "check": "every change against B1 and its interval recomputed = recorded (same resamples, own code)",
+   "status": "PASS",
+   "detail": "5 predictors x 6"
+  },
+  {
+   "seed": 5,
+   "check": "H1: value, interval, threshold and answer recomputed = recorded",
+   "status": "PASS",
+   "detail": "+12.348 [+10.451, +15.380] -> YES"
+  },
+  {
+   "seed": 5,
+   "check": "H2: value, interval, threshold and answer recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.293 [+0.278, +0.308] -> NO"
+  },
+  {
+   "seed": 5,
+   "check": "H3: value, interval, threshold and answer recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.386 [+0.364, +0.408] -> NO"
+  },
+  {
+   "seed": 5,
+   "check": "secondary_WP_B3_minus_B1 recomputed = recorded",
+   "status": "PASS",
+   "detail": "-0.0482"
+  },
+  {
+   "seed": 5,
+   "check": "secondary_corner_B3_minus_B1 recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.0115"
+  },
+  {
+   "seed": 5,
+   "check": "independent bootstrap (another stream): same H1-H3 answers",
+   "status": "PASS",
+   "detail": "max endpoint gap 0.04 SD; independent: H1 [+10.423, +15.374], H2 [+0.278, +0.308], H3 [+0.364, +0.408]"
+  },
+  {
+   "seed": 6,
+   "check": "people / images as recorded",
+   "status": "PASS",
+   "detail": "385 / 1646"
+  },
+  {
+   "seed": 6,
+   "check": "every per-predictor quantity recomputed = recorded (PIW, WP, cross-fit WP, AVG, regions, coverage, width, oracle picks, 8x8 maps)",
+   "status": "PASS",
+   "detail": "5 predictors"
+  },
+  {
+   "seed": 6,
+   "check": "every change against B1 and its interval recomputed = recorded (same resamples, own code)",
+   "status": "PASS",
+   "detail": "4 predictors x 6"
+  },
+  {
+   "seed": 6,
+   "check": "H1: value, interval, threshold and answer recomputed = recorded",
+   "status": "PASS",
+   "detail": "+16.728 [+14.578, +18.481] -> YES"
+  },
+  {
+   "seed": 6,
+   "check": "H2: value, interval, threshold and answer recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.281 [+0.266, +0.297] -> NO"
+  },
+  {
+   "seed": 6,
+   "check": "H3: value, interval, threshold and answer recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.431 [+0.405, +0.458] -> NO"
+  },
+  {
+   "seed": 6,
+   "check": "secondary_WP_B3_minus_B1 recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.0781"
+  },
+  {
+   "seed": 6,
+   "check": "secondary_corner_B3_minus_B1 recomputed = recorded",
+   "status": "PASS",
+   "detail": "+0.0750"
+  },
+  {
+   "seed": 6,
+   "check": "independent bootstrap (another stream): same H1-H3 answers",
+   "status": "PASS",
+   "detail": "max endpoint gap 0.15 SD; independent: H1 [+14.564, +18.486], H2 [+0.265, +0.298], H3 [+0.403, +0.458]"
+  },
+  {
+   "seed": null,
+   "check": "summary rule re-applied = recorded",
+   "status": "PASS",
+   "detail": {
+    "H1": "SUPPORTED",
+    "H2": "NOT SUPPORTED",
+    "H3": "NOT SUPPORTED"
+   }
+  },
+  {
+   "seed": null,
+   "check": "tables.md: every hypothesis, change-against-B1 and coverage row regenerated and found",
+   "status": "PASS",
+   "detail": "71 rows"
+  },
+  {
+   "seed": 1,
+   "check": "fit replay: W-width (B3 / B1 mean width per position) = recorded",
+   "status": "PASS",
+   "detail": "max rel err 4.1e-07"
+  },
+  {
+   "seed": 1,
+   "check": "fit replay: W-recal (region-average ES minimiser) = recorded",
+   "status": "PASS",
+   "detail": "own {'corner': 0.95, 'border': 0.95, 'interior': 0.95}"
+  },
+  {
+   "seed": 1,
+   "check": "fit replay: W-hedge (joint per-image-oracle minimiser) = recorded",
+   "status": "PASS",
+   "detail": "own {'corner': 1.95, 'border': 1.8, 'interior': 1.85}"
+  },
+  {
+   "seed": 1,
+   "check": "fit replay: fit objectives = recorded",
+   "status": "PASS",
+   "detail": "max rel err 6.4e-06; 333 s"
+  },
+  {
+   "seed": 2,
+   "check": "fit replay: W-width (B3 / B1 mean width per position) = recorded",
+   "status": "PASS",
+   "detail": "max rel err 6.4e-08"
+  },
+  {
+   "seed": 2,
+   "check": "fit replay: W-recal (region-average ES minimiser) = recorded",
+   "status": "PASS",
+   "detail": "own {'corner': 0.9, 'border': 0.95, 'interior': 0.95}"
+  },
+  {
+   "seed": 2,
+   "check": "fit replay: W-hedge (joint per-image-oracle minimiser) = recorded",
+   "status": "PASS",
+   "detail": "own {'corner': 1.85, 'border': 1.9, 'interior': 1.7}"
+  },
+  {
+   "seed": 2,
+   "check": "fit replay: fit objectives = recorded",
+   "status": "PASS",
+   "detail": "max rel err 6.5e-06; 336 s"
+  },
+  {
+   "seed": 3,
+   "check": "fit replay: W-width (B3 / B1 mean width per position) = recorded",
+   "status": "PASS",
+   "detail": "max rel err 1.6e-07"
+  },
+  {
+   "seed": 3,
+   "check": "fit replay: W-recal (region-average ES minimiser) = recorded",
+   "status": "PASS",
+   "detail": "own {'corner': 0.95, 'border': 0.95, 'interior': 0.9}"
+  },
+  {
+   "seed": 3,
+   "check": "fit replay: W-hedge (joint per-image-oracle minimiser) = recorded",
+   "status": "PASS",
+   "detail": "own {'corner': 1.7, 'border': 1.95, 'interior': 1.9}"
+  },
+  {
+   "seed": 3,
+   "check": "fit replay: fit objectives = recorded",
+   "status": "PASS",
+   "detail": "max rel err 6.2e-06; 330 s"
+  },
+  {
+   "seed": 4,
+   "check": "fit replay: W-width (B3 / B1 mean width per position) = recorded",
+   "status": "PASS",
+   "detail": "max rel err 5.4e-08"
+  },
+  {
+   "seed": 4,
+   "check": "fit replay: W-recal (region-average ES minimiser) = recorded",
+   "status": "PASS",
+   "detail": "own {'corner': 0.9, 'border': 0.9, 'interior': 0.95}"
+  },
+  {
+   "seed": 4,
+   "check": "fit replay: W-hedge (joint per-image-oracle minimiser) = recorded",
+   "status": "PASS",
+   "detail": "own {'corner': 1.75, 'border': 1.9, 'interior': 1.7}"
+  },
+  {
+   "seed": 4,
+   "check": "fit replay: fit objectives = recorded",
+   "status": "PASS",
+   "detail": "max rel err 6.4e-06; 323 s"
+  },
+  {
+   "seed": 5,
+   "check": "fit replay: W-width (B3 / B1 mean width per position) = recorded",
+   "status": "PASS",
+   "detail": "max rel err 1.7e-07"
+  },
+  {
+   "seed": 5,
+   "check": "fit replay: W-recal (region-average ES minimiser) = recorded",
+   "status": "PASS",
+   "detail": "own {'corner': 0.9, 'border': 0.85, 'interior': 0.9}"
+  },
+  {
+   "seed": 5,
+   "check": "fit replay: W-hedge (joint per-image-oracle minimiser) = recorded",
+   "status": "PASS",
+   "detail": "own {'corner': 1.7, 'border': 1.85, 'interior': 2.0}"
+  },
+  {
+   "seed": 5,
+   "check": "fit replay: fit objectives = recorded",
+   "status": "PASS",
+   "detail": "max rel err 6.3e-06; 344 s"
+  },
+  {
+   "seed": 6,
+   "check": "fit replay: W-width (B3 / B1 mean width per position) = recorded",
+   "status": "PASS",
+   "detail": "max rel err 9.5e-08"
+  },
+  {
+   "seed": 6,
+   "check": "fit replay: W-recal (region-average ES minimiser) = recorded",
+   "status": "PASS",
+   "detail": "own {'corner': 0.95, 'border': 0.9, 'interior': 0.95}"
+  },
+  {
+   "seed": 6,
+   "check": "fit replay: W-hedge (joint per-image-oracle minimiser) = recorded",
+   "status": "PASS",
+   "detail": "own {'corner': 1.75, 'border': 1.75, 'interior': 1.85}"
+  },
+  {
+   "seed": 6,
+   "check": "fit replay: fit objectives = recorded",
+   "status": "PASS",
+   "detail": "max rel err 6.1e-06; 330 s"
+  }
+ ]
+}

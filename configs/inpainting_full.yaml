@@ -1,0 +1,58 @@
+# Inpainting Stage 3 (frozen run): three seeds, selection on validation, test once per seed.
+# Protocol: docs/inpainting_protocol.md. Frozen by scripts/freeze_inpainting_stage3.py into
+# configs/inpainting_full.frozen.json before any Stage 3 model exists; the runner refuses to start if
+# the protocol, this file, the code, the upstream, the patches, the data or the subsets change.
+# Oracle-knowledge white-box attacker: an upper-bound stress test, not a realistic adversary.
+# Decisions D1-D7 approved 2026-11-08 (see the protocol).
+seeds: [1, 2, 3]
+
+# ---- images per seed (identity-disjoint; D3, D4)
+n_train: 20000            # expert training, from train identities NOT held out for gates
+gate_identity_frac: 0.2   # share of the seed's train identities held out for gate fitting
+n_fit: 4000               # gate-fitting images, from the held-out train identities
+n_val: 4000               # selection (validation split)
+n_test: 4000              # evaluated once (test split)
+
+# ---- experts (Stage 1 budget; D1, D2)
+batch_size: 16
+warmup_epochs: 20
+arm_epochs: 5
+arms: [B0, B1, B2, B3]
+lambda: 1.0               # robust term = lambda * ES / sqrt(192)
+tau: 0.1                  # J_conf diagnostic only
+s_train: 8
+n_cand: 8                 # mined candidate placements per image per step (of 64)
+s_mine: 8
+stability: {seeds: [1], n_images: 256, cheap_draws: [8, 16], ref_draws: 64}
+
+# ---- evaluation draws
+s_search: 16              # attack search over all 64 placements, CRN (stream 3000 + seed)
+s_score: 200              # fresh scoring draws (stream 4000 + seed)
+mc_rep: true              # second scoring pass (stream 4100 + seed) for Monte Carlo error
+eval_batch: 16
+cap_rows: 1024
+lpips: true               # reported, not interpreted
+threads: 8
+
+# ---- gates (Stage 2 v2b settings)
+s_fit: 16
+fit_estimator: fair
+allowance: 1.02           # ordinary-risk constraint: fixed and random ES <= 1.02 x B1
+delta: 0.01               # selection margin: validation ratios <= 1.01
+lambdas: [0.25, 0.5, 0.75]
+train_allowances: [1.02, 1.01]
+constant_step: 1.0e-4
+lookup: {tol: 1.0e-6, maxiter: 60}
+content_gate: {width: 32, hidden: 64, lr: 1.0e-3, batch_images: 32, imitate_epochs: 5, epochs: 30, rho: 100.0,
+               holdout_frac: 0.2, imitate_space: logit, imitate_clip: 0.01, dead_saturated_share: 0.99}
+
+# ---- analysis
+bootstrap: {n: 2000, level: 0.95}     # paired percentile bootstrap, resampling identities
+mc_rule_max_ratio: 0.5                # comparison not interpretable if MC SE > 0.5 x sampling SE
+s3: {lambda: 0.5, noninferiority_rel: 0.005}   # S3: content vs lookup at lambda 0.5; worst margin 0.5%
+
+streams: {search: 3000, score: 4000, score_rep: 4100, eval_random: 5000, mine: 6000, train_noise: 7000,
+          stability_ref: 8000, stability_cheap: 8100, stability_cand: 8200,
+          gate_fit: 9000, mix_coin: 9100, gate_init: 9200, gate_order: 9300, crossfit: 9400, gate_holdout: 9600,
+          bootstrap: 9800, subset_identity: 9900, subset_expert: 9910, subset_gate: 9920, subset_val: 9930,
+          subset_test: 9940}

@@ -1,0 +1,95 @@
+{
+  "frozen_at": "2026-11-12T14:41:48",
+  "note": "AMENDMENT 1: lookup-solver fallback for binding training constraints",
+  "config": "configs/inpainting_full.yaml",
+  "results_root": "results/inpainting_full",
+  "files": {
+    "docs/inpainting_protocol.md": "2b700d76a45e79636ee9bd10906560d2c0e9dc32a587e96a7c1de62b745946fc",
+    "configs/inpainting_full.yaml": "86151d88879e0e7c1c2abf2c2710e3c1c38eeb90d6ad62a10c39ef5da88d8fab",
+    "scripts/run_inpainting_stage3.py": "b3395cbd2ddd51660966e878b7fb485c56e578af5901bb6eef8f91692cadbc62",
+    "scripts/freeze_inpainting_stage3.py": "975a7ecc2a8b0b8331fd692ddd2103e2cb47671ee47346c4a695ea7d3202317e",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/adaptive_mixture.py": "da09b4b51bb02929d010270e71fc3774dd40a0c9c390aa1ea09290abb073bacd",
+    "src/attacks.py": "7b7190f63a9ff08a16ecaa068e1a8fda7350ea4f312dd184e8d9de9949e7361f",
+    "src/data.py": "1141f9da3a4ce0de388fd2aaa1db58b534d974b1670a539cec70ea8c1af5d77b",
+    "src/energy_scores.py": "9e444a611af400a8de10469b812cb36ce0caae3e877885f79e866629d58f5756",
+    "src/evaluate.py": "6f9c3657f65e7a456a8b77525691ed479837d3e1f7baf3eb1f8f8257e93b668f",
+    "src/image_data.py": "399b9c754afcdc4658a33a392eabc372bf8dffa0f77be8ffdc20259570c8f037",
+    "src/inpaint_core.py": "07794bb570d214c4eddc645326ea8ce45fa10144a0b6f8f92d0d5c3221a51eb9",
+    "src/inpaint_eval.py": "5b7daa8f4d8c230c3969da91a113e0f9ceb0303500ba9a832c2daa95f022ae9a",
+    "src/inpaint_stage3.py": "6488621357ee201f69a41ec1cb735a0f6a5356197d5bc661529ff2c0bf76613e",
+    "src/inpaint_train.py": "bd68fa6457a63e6bc902552ceece959b61f695d1d022fc1b7719986ac089e01a",
+    "src/mask_mixture.py": "c3342d274a250fa36e7172976a4be9c9ede04e39bd71fa597471a1ebd0d441c5",
+    "src/masks.py": "6228b75a725b404497bb1bf9c6dd9173ebd8a2a5d26dcd43afac27e9337b5bdd",
+    "src/oracle.py": "312a1de29c05db6c1919039dd3ca24b57b8c0a66cc10d0bf3d4c49c5374d7bf0",
+    "src/patch_gates.py": "af3cc56e373f0057bcdb2f00a014e6d4b4d5b1baa8ff93663d4ccd67120ef147",
+    "src/patch_masks.py": "2525c796f525fb65f7a75ff7b35d0b294368c2521d579a932e51da426f0855f8",
+    "src/pipeline.py": "d8dbf8c319447ffaa46b1e99dfd9be03f308740e394ccdfe738f07a1e64607cf",
+    "src/scores.py": "160e5780d250b643f648da01ebe56e0eb58444eb5e668360caa9e810531f719b",
+    "src/train.py": "42e8d65742beb115f954b574e4a922fe0a60b74a5735fff0c7ddf1eba5ad9332",
+    "src/upstream.py": "a1da0b3872a13a69b1ec32225768f63e611a979c6ab8e1192704bb89bf9557e5",
+    "src/uvae_adapter.py": "1e0e9709ed6207d50c3f4109b9604bbcb39cc51e4ba131138217a9085f3db4fd",
+    "src/vaeac_adapter.py": "b3eccbfa47f0ca20c552803c41ea5577b1728f6e7f8f309520ac2d7cd8b58569",
+    "src/vaeac_celeba64.py": "c71eb07a3b2d99b7fd9ea4c8279ae5b7d7fbae30fed53accc4e6f150e2477d37",
+    "src/vaeac_upstream.py": "7a1e6ee35be50ff0c178112c559a7c71cbb53669fbc92a1d5e844713c6aaf083",
+    "third_party/vaeac/VAEAC.py": "3ab844fe238190ddc028af4e185a06c5eb42b0ed8f98e54a46dfb513d57154da",
+    "third_party/vaeac/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "third_party/vaeac/celeba_model/model.py": "c831a93d6bf20aca1dc46c855b1dcf49c44f66759b4632e9c5e3dd502e54a929",
+    "third_party/vaeac/data/evaluate_results.py": "3d6f141530a7c0e6532dac94953d164bc6a87b15ab324c3316617e215f27b3bc",
+    "third_party/vaeac/data/prepare_data.py": "29728cac42a1335960654ed4d888ecdfb8823648c4922c1f2395daffa548c2cb",
+    "third_party/vaeac/datasets.py": "163f273bee2d2ff559286b6d06a2a4ae5aef5c7cc522c9dc9d0e2ca1312f16c7",
+    "third_party/vaeac/imputation_networks.py": "9ee908ab6c276b26b3630e1941daf1333cd04b61da00c21818ee0ca8ba298ac9",
+    "third_party/vaeac/impute.py": "02fdaec0307b6cc05eddbc1d9bd8086726a6f9eed533f5ef2821f3933411fd5d",
+    "third_party/vaeac/inpaint.py": "56aba0606b3b022943669715c005c04610fbbcd3e479ea6b64acafb0f57e0eb7",
+    "third_party/vaeac/mask_generators.py": "00b209c3299d671245a01938636e2d5e736137f609ce2785ac93be0acdf6b4b5",
+    "third_party/vaeac/nn_utils.py": "4f9e054c7385b72f2bb5d59b20c957bf8cb557dbe4e11fb19c92cdd7dd79e848",
+    "third_party/vaeac/prob_utils.py": "c41e73c6602fec589c37def19cd565a9c50d6dc0c0e27468d15d7d4381dd11d7",
+    "third_party/vaeac/train.py": "4477223bfd56e118f9f0634b6c456022bef3de40501fe5ab9f2622378f1feacf",
+    "third_party/vaeac/train_utils.py": "0cf31f6d7f440cd38e9f9a7d465d8ab75ef4eadfb80731a4887df5b9d35ae4b6",
+    "patches/vaeac_runtime/0001-bool-mask-indexing.patch": "e85bf565d78e3df46c92d1369e9102628ca866bf3cce5994ea1f10080294f4d6"
+  },
+  "data": {
+    "images_npy_sha256": "09d9c88a3109894571db037b33941d7629625dec09ebad21dd8465bc4768ae87",
+    "identity_file_sha256": "c6143857c3e2630ac2da9f782e9c1232e5e59be993a9d44e8a7916c78a6158c0"
+  },
+  "subsets": {
+    "1": {
+      "expert_train_images": "06f50eab7da142b7",
+      "gate_fit_images": "ed586d9d742240f1",
+      "val_images": "cb5e6f3d953aa99a",
+      "test_images": "5ff33cd60babbd79",
+      "expert_train_identities": "21fc7d2128c2459b",
+      "gate_fit_identities": "e801b2ef6c559622",
+      "val_identities": "bb0acadc2851f061",
+      "test_identities": "2a809ae7b026e157"
+    },
+    "2": {
+      "expert_train_images": "15e9afd5d57f0648",
+      "gate_fit_images": "5fba6cc42b553658",
+      "val_images": "caa4dc3d9f7b5d04",
+      "test_images": "6040cdb5ece8b0ee",
+      "expert_train_identities": "850f77a5c31f2104",
+      "gate_fit_identities": "2641f56c02f1f277",
+      "val_identities": "34f0242d9016ad08",
+      "test_identities": "011bc14689bab831"
+    },
+    "3": {
+      "expert_train_images": "51305001a7f39176",
+      "gate_fit_images": "5fa6139b95169741",
+      "val_images": "66ee9aba79b18d2a",
+      "test_images": "0c943646bc144675",
+      "expert_train_identities": "aad5cc80e41dd9a8",
+      "gate_fit_identities": "b6bc7f10e0423126",
+      "val_identities": "33ed10eabdea803e",
+      "test_identities": "7bac36806aae3254"
+    }
+  },
+  "amends": {
+    "path": "configs/inpainting_full.frozen.json",
+    "sha256": "c7d4a35c819ab73fa9258b38f778c47ef40940dd038ba64854b2f2329f49bdd8",
+    "affected_seeds": [
+      3
+    ],
+    "note": "lookup-solver fallback for binding training constraints"
+  }
+}

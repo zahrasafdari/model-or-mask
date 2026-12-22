@@ -1,0 +1,814 @@
+{
+  "checks": {
+    "all": {
+      "freeze chain intact": {
+        "ok": true,
+        "detail": "7269283a3efa"
+      },
+      "Stage 3b freeze verifies (protocol, config, scripts, src, upstream, patches, data)": {
+        "ok": true,
+        "detail": ""
+      },
+      "pilot record is the frozen one; lambda_arm.B3 = its choice": {
+        "ok": true,
+        "detail": "lambda_B3 2.0, rows [(2.0, 0.0874), (4.0, 0.0971)]"
+      },
+      "pilot images: frozen subsets, no Stage 3b test identity": {
+        "ok": true,
+        "detail": "4138 test identities excluded"
+      },
+      "every selection frozen before the first test stage started (server clock)": {
+        "ok": true,
+        "detail": {
+          "selections_frozen_at": {
+            "4": "2026-11-13T00:16:55",
+            "5": "2026-11-13T02:46:25",
+            "6": "2026-11-13T05:04:18"
+          },
+          "first_test_start": "2026-11-13 05:05:18"
+        }
+      }
+    },
+    "4": {
+      "one device (cuda, L40S)": {
+        "ok": true,
+        "detail": {
+          "device": "cuda",
+          "gpu": "NVIDIA L40S"
+        }
+      },
+      "manifest_experts: cuda, TF32 off": {
+        "ok": true,
+        "detail": {
+          "matmul": false,
+          "cudnn": false
+        }
+      },
+      "manifest_gates: cuda, TF32 off": {
+        "ok": true,
+        "detail": {
+          "matmul": false,
+          "cudnn": false
+        }
+      },
+      "manifest_select: cuda, TF32 off": {
+        "ok": true,
+        "detail": {
+          "matmul": false,
+          "cudnn": false
+        }
+      },
+      "manifest_test: cuda, TF32 off": {
+        "ok": true,
+        "detail": {
+          "matmul": false,
+          "cudnn": false
+        }
+      },
+      "test ran under the latest freeze": {
+        "ok": true,
+        "detail": ""
+      },
+      "selection frozen under the expected protocol freeze": {
+        "ok": true,
+        "detail": "7269283a3efa"
+      },
+      "selection accepted by the freeze chain": {
+        "ok": true,
+        "detail": ""
+      },
+      "B3 trained with lambda_arm.B3 (manifests; logged robust term vs B2's)": {
+        "ok": true,
+        "detail": "lambda_arm {'B3': 2.0}, mean robust term B3 / B2 = 1.96"
+      },
+      "17 files hashed at selection unchanged": {
+        "ok": true,
+        "detail": []
+      },
+      "subsets match frozen hashes": {
+        "ok": true,
+        "detail": ""
+      },
+      "identity-disjoint expert/gate/val/test": {
+        "ok": true,
+        "detail": {
+          "expert_train&gate_fit": 0,
+          "expert_train&val": 0,
+          "expert_train&test": 0,
+          "gate_fit&val": 0,
+          "gate_fit&test": 0,
+          "val&test": 0
+        }
+      },
+      "constant_con1.02 feasible on training terms": {
+        "ok": true,
+        "detail": "w 0.5888, ratios 1.020000/1.002582"
+      },
+      "constant_con1.01 feasible on training terms": {
+        "ok": true,
+        "detail": "w 0.4842, ratios 1.010000/0.995212"
+      },
+      "lookup_lam0.25 certified, recomputed objective = recorded": {
+        "ok": true,
+        "detail": "gap 2.11e-11, ratios 0.996698/1.004151, path augmented_lagrangian"
+      },
+      "lookup_lam0.5 certified, recomputed objective = recorded": {
+        "ok": true,
+        "detail": "gap 9.65e-11, ratios 0.996755/1.020515, path augmented_lagrangian"
+      },
+      "lookup_lam0.75 certified, recomputed objective = recorded": {
+        "ok": true,
+        "detail": "gap 1.29e-10, ratios 0.997254/1.034768, path augmented_lagrangian"
+      },
+      "lookup_con1.02 certified, feasible, recomputed objective = recorded": {
+        "ok": true,
+        "detail": "gap 3.04e-10, ratios 1.009263/1.020000, path dual_fallback"
+      },
+      "lookup_con1.01 certified, feasible, recomputed objective = recorded": {
+        "ok": true,
+        "detail": "gap 8.60e-09, ratios 1.007115/1.010000, path dual_fallback"
+      },
+      "no content gate failed (saturation < 0.99)": {
+        "ok": true,
+        "detail": {
+          "content_lam0.25": 0.0,
+          "content_lam0.5": 0.0,
+          "content_lam0.75": 0.0,
+          "content_con1.02": 0.0,
+          "content_con1.01": 0.0
+        }
+      },
+      "validation table = recorded table": {
+        "ok": true,
+        "detail": ""
+      },
+      "selection re-derived = frozen": {
+        "ok": true,
+        "detail": {
+          "constant": "constant_con1.01",
+          "lookup": "lookup_con1.01",
+          "content": "content_con1.01",
+          "any": "lookup_con1.01"
+        }
+      },
+      "manipulation check re-derived = frozen = reported": {
+        "ok": true,
+        "detail": "B3 validation cost +8.16% -> passes"
+      },
+      "deployed test weights = frozen lookups/constants/projections": {
+        "ok": true,
+        "detail": ""
+      },
+      "worst placements re-derived as argmax over 64 (19 predictors)": {
+        "ok": true,
+        "detail": []
+      },
+      "fixed=27, random and transfer placements shared as declared": {
+        "ok": true,
+        "detail": []
+      },
+      "arm ids = test subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "all test arrays finite (684 gate + 190 arm arrays)": {
+        "ok": true,
+        "detail": []
+      },
+      "test ES table = recorded": {
+        "ok": true,
+        "detail": ""
+      },
+      "primary: content_con1.01 - lookup_con1.01 worst": {
+        "ok": true,
+        "detail": "+0.0012 [+0.0005, +0.0021]; independent [+0.0005, +0.0021] (max endpoint gap 0.05 SD)"
+      },
+      "primary answer re-derived": {
+        "ok": true,
+        "detail": "NO"
+      },
+      "S1: lookup_con1.01 - constant_con1.01 worst": {
+        "ok": true,
+        "detail": "-0.1817 [-0.1941, -0.1706]; independent [-0.1939, -0.1690] (max endpoint gap 0.26 SD)"
+      },
+      "S1 answer re-derived": {
+        "ok": true,
+        "detail": "YES"
+      },
+      "S3: content_lam0.5 - lookup_lam0.5 random": {
+        "ok": true,
+        "detail": "-0.0046 [-0.0058, -0.0034]; independent [-0.0057, -0.0034] (max endpoint gap 0.08 SD)"
+      },
+      "S3: content_lam0.5 - lookup_lam0.5 worst": {
+        "ok": true,
+        "detail": "+0.0099 [+0.0053, +0.0146]; independent [+0.0054, +0.0143] (max endpoint gap 0.14 SD)"
+      },
+      "S3 answer re-derived": {
+        "ok": true,
+        "detail": "YES"
+      },
+      "S2 ratios recomputed": {
+        "ok": true,
+        "detail": {
+          "lookup|zero_margin": false,
+          "content|zero_margin": false,
+          "any|zero_margin": false
+        }
+      },
+      "S4: B3 - B1 worst_score": {
+        "ok": true,
+        "detail": "-0.6474 [-0.6715, -0.6240]"
+      },
+      "S4: B2 - B1 worst_score": {
+        "ok": true,
+        "detail": "-0.5396 [-0.5621, -0.5185]"
+      },
+      "Monte Carlo rule flag computed correctly for all 73 comparisons": {
+        "ok": true,
+        "detail": []
+      },
+      "primary and S1 interpretable under the Monte Carlo rule": {
+        "ok": true,
+        "detail": "14 of 73 comparisons flagged not interpretable (reported as such): ['/S5_transfer/content_con1.01 - lookup_con1.01/transfer', '/diagnostics/content_vs_projection/content_con1.02/fixed', '/diagnostics/content_vs_projection/content_con1.02/random', '/diagnostics/content_vs_projection/content_con1.02/worst', '/diagnostics/content_vs_projection/content_con1.01/fixed', '/diagnostics/content_vs_projection/content_con1.01/random', '/diagnostics/content_vs_projection/content_con1.01/worst', '/diagnostics/content_vs_matching_lookup/content_lam0.75/transfer', '/diagnostics/content_vs_matching_lookup/content_con1.02/fixed', '/diagnostics/content_vs_matching_lookup/content_con1.02/random', '/diagnostics/content_vs_matching_lookup/content_con1.02/transfer', '/diagnostics/content_vs_matching_lookup/content_con1.01/fixed', '/diagnostics/content_vs_matching_lookup/content_con1.01/random', '/diagnostics/content_vs_matching_lookup/content_con1.01/transfer']"
+      },
+      "gate vs arm scoring consistency <= 1e-5": {
+        "ok": true,
+        "detail": "max 2.9e-06"
+      },
+      "test size and identities": {
+        "ok": true,
+        "detail": "4000 images, 1635 identities"
+      }
+    },
+    "5": {
+      "one device (cuda, L40S)": {
+        "ok": true,
+        "detail": {
+          "device": "cuda",
+          "gpu": "NVIDIA L40S"
+        }
+      },
+      "manifest_experts: cuda, TF32 off": {
+        "ok": true,
+        "detail": {
+          "matmul": false,
+          "cudnn": false
+        }
+      },
+      "manifest_gates: cuda, TF32 off": {
+        "ok": true,
+        "detail": {
+          "matmul": false,
+          "cudnn": false
+        }
+      },
+      "manifest_select: cuda, TF32 off": {
+        "ok": true,
+        "detail": {
+          "matmul": false,
+          "cudnn": false
+        }
+      },
+      "manifest_test: cuda, TF32 off": {
+        "ok": true,
+        "detail": {
+          "matmul": false,
+          "cudnn": false
+        }
+      },
+      "test ran under the latest freeze": {
+        "ok": true,
+        "detail": ""
+      },
+      "selection frozen under the expected protocol freeze": {
+        "ok": true,
+        "detail": "7269283a3efa"
+      },
+      "selection accepted by the freeze chain": {
+        "ok": true,
+        "detail": ""
+      },
+      "B3 trained with lambda_arm.B3 (manifests; logged robust term vs B2's)": {
+        "ok": true,
+        "detail": "lambda_arm {'B3': 2.0}, mean robust term B3 / B2 = 1.95"
+      },
+      "17 files hashed at selection unchanged": {
+        "ok": true,
+        "detail": []
+      },
+      "subsets match frozen hashes": {
+        "ok": true,
+        "detail": ""
+      },
+      "identity-disjoint expert/gate/val/test": {
+        "ok": true,
+        "detail": {
+          "expert_train&gate_fit": 0,
+          "expert_train&val": 0,
+          "expert_train&test": 0,
+          "gate_fit&val": 0,
+          "gate_fit&test": 0,
+          "val&test": 0
+        }
+      },
+      "constant_con1.02 feasible on training terms": {
+        "ok": true,
+        "detail": "w 0.6142, ratios 1.020000/0.992886"
+      },
+      "constant_con1.01 feasible on training terms": {
+        "ok": true,
+        "detail": "w 0.5310, ratios 1.010000/0.988471"
+      },
+      "lookup_lam0.25 certified, recomputed objective = recorded": {
+        "ok": true,
+        "detail": "gap 3.92e-11, ratios 0.992847/0.996274, path augmented_lagrangian"
+      },
+      "lookup_lam0.5 certified, recomputed objective = recorded": {
+        "ok": true,
+        "detail": "gap 5.56e-11, ratios 0.992905/1.006396, path augmented_lagrangian"
+      },
+      "lookup_lam0.75 certified, recomputed objective = recorded": {
+        "ok": true,
+        "detail": "gap 1.94e-09, ratios 0.993226/1.015048, path augmented_lagrangian"
+      },
+      "lookup_con1.02 certified, feasible, recomputed objective = recorded": {
+        "ok": true,
+        "detail": "gap 6.26e-08, ratios 1.019996/1.019998, path dual_fallback"
+      },
+      "lookup_con1.01 certified, feasible, recomputed objective = recorded": {
+        "ok": true,
+        "detail": "gap 1.68e-08, ratios 1.009999/1.010000, path dual_fallback"
+      },
+      "no content gate failed (saturation < 0.99)": {
+        "ok": true,
+        "detail": {
+          "content_lam0.25": 0.0,
+          "content_lam0.5": 0.0001,
+          "content_lam0.75": 0.0,
+          "content_con1.02": 0.0,
+          "content_con1.01": 0.0
+        }
+      },
+      "validation table = recorded table": {
+        "ok": true,
+        "detail": ""
+      },
+      "selection re-derived = frozen": {
+        "ok": true,
+        "detail": {
+          "constant": "B1",
+          "lookup": "lookup_lam0.75",
+          "content": "content_con1.01",
+          "any": "content_con1.01"
+        }
+      },
+      "manipulation check re-derived = frozen = reported": {
+        "ok": true,
+        "detail": "B3 validation cost +9.85% -> passes"
+      },
+      "deployed test weights = frozen lookups/constants/projections": {
+        "ok": true,
+        "detail": ""
+      },
+      "worst placements re-derived as argmax over 64 (19 predictors)": {
+        "ok": true,
+        "detail": []
+      },
+      "fixed=27, random and transfer placements shared as declared": {
+        "ok": true,
+        "detail": []
+      },
+      "arm ids = test subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "all test arrays finite (684 gate + 190 arm arrays)": {
+        "ok": true,
+        "detail": []
+      },
+      "test ES table = recorded": {
+        "ok": true,
+        "detail": ""
+      },
+      "primary: content_con1.01 - lookup_lam0.75 worst": {
+        "ok": true,
+        "detail": "+0.0016 [-0.0023, +0.0054]; independent [-0.0023, +0.0053] (max endpoint gap 0.09 SD)"
+      },
+      "primary answer re-derived": {
+        "ok": true,
+        "detail": "NO"
+      },
+      "S1: lookup_lam0.75 - B1 worst": {
+        "ok": true,
+        "detail": "-0.5787 [-0.6001, -0.5584]; independent [-0.6004, -0.5587] (max endpoint gap 0.03 SD)"
+      },
+      "S1 answer re-derived": {
+        "ok": true,
+        "detail": "YES"
+      },
+      "S3: content_lam0.5 - lookup_lam0.5 random": {
+        "ok": true,
+        "detail": "+0.0013 [-0.0004, +0.0031]; independent [-0.0004, +0.0031] (max endpoint gap 0.01 SD)"
+      },
+      "S3: content_lam0.5 - lookup_lam0.5 worst": {
+        "ok": true,
+        "detail": "-0.0037 [-0.0085, +0.0012]; independent [-0.0083, +0.0009] (max endpoint gap 0.13 SD)"
+      },
+      "S3 answer re-derived": {
+        "ok": true,
+        "detail": "NO"
+      },
+      "S2 ratios recomputed": {
+        "ok": true,
+        "detail": {
+          "content|zero_margin": false,
+          "any|zero_margin": false
+        }
+      },
+      "S4: B3 - B1 worst_score": {
+        "ok": true,
+        "detail": "-0.5978 [-0.6211, -0.5757]"
+      },
+      "S4: B2 - B1 worst_score": {
+        "ok": true,
+        "detail": "-0.4732 [-0.4935, -0.4523]"
+      },
+      "Monte Carlo rule flag computed correctly for all 73 comparisons": {
+        "ok": true,
+        "detail": []
+      },
+      "primary and S1 interpretable under the Monte Carlo rule": {
+        "ok": true,
+        "detail": "4 of 73 comparisons flagged not interpretable (reported as such): ['/diagnostics/content_vs_projection/content_con1.02/fixed', '/diagnostics/content_vs_projection/content_con1.02/random', '/diagnostics/content_vs_projection/content_con1.02/worst', '/diagnostics/content_vs_matching_lookup/content_con1.02/transfer']"
+      },
+      "gate vs arm scoring consistency <= 1e-5": {
+        "ok": true,
+        "detail": "max 2.9e-06"
+      },
+      "test size and identities": {
+        "ok": true,
+        "detail": "4000 images, 1639 identities"
+      }
+    },
+    "6": {
+      "one device (cuda, L40S)": {
+        "ok": true,
+        "detail": {
+          "device": "cuda",
+          "gpu": "NVIDIA L40S"
+        }
+      },
+      "manifest_experts: cuda, TF32 off": {
+        "ok": true,
+        "detail": {
+          "matmul": false,
+          "cudnn": false
+        }
+      },
+      "manifest_gates: cuda, TF32 off": {
+        "ok": true,
+        "detail": {
+          "matmul": false,
+          "cudnn": false
+        }
+      },
+      "manifest_select: cuda, TF32 off": {
+        "ok": true,
+        "detail": {
+          "matmul": false,
+          "cudnn": false
+        }
+      },
+      "manifest_test: cuda, TF32 off": {
+        "ok": true,
+        "detail": {
+          "matmul": false,
+          "cudnn": false
+        }
+      },
+      "test ran under the latest freeze": {
+        "ok": true,
+        "detail": ""
+      },
+      "selection frozen under the expected protocol freeze": {
+        "ok": true,
+        "detail": "7269283a3efa"
+      },
+      "selection accepted by the freeze chain": {
+        "ok": true,
+        "detail": ""
+      },
+      "B3 trained with lambda_arm.B3 (manifests; logged robust term vs B2's)": {
+        "ok": true,
+        "detail": "lambda_arm {'B3': 2.0}, mean robust term B3 / B2 = 2.01"
+      },
+      "17 files hashed at selection unchanged": {
+        "ok": true,
+        "detail": []
+      },
+      "subsets match frozen hashes": {
+        "ok": true,
+        "detail": ""
+      },
+      "identity-disjoint expert/gate/val/test": {
+        "ok": true,
+        "detail": {
+          "expert_train&gate_fit": 0,
+          "expert_train&val": 0,
+          "expert_train&test": 0,
+          "gate_fit&val": 0,
+          "gate_fit&test": 0,
+          "val&test": 0
+        }
+      },
+      "constant_con1.02 feasible on training terms": {
+        "ok": true,
+        "detail": "w 0.8011, ratios 1.004423/1.020000"
+      },
+      "constant_con1.01 feasible on training terms": {
+        "ok": true,
+        "detail": "w 0.6970, ratios 0.995712/1.010000"
+      },
+      "lookup_lam0.25 certified, recomputed objective = recorded": {
+        "ok": true,
+        "detail": "gap 7.58e-11, ratios 0.984178/1.009581, path augmented_lagrangian"
+      },
+      "lookup_lam0.5 certified, recomputed objective = recorded": {
+        "ok": true,
+        "detail": "gap 1.03e-10, ratios 0.984271/1.023322, path augmented_lagrangian"
+      },
+      "lookup_lam0.75 certified, recomputed objective = recorded": {
+        "ok": true,
+        "detail": "gap 6.84e-10, ratios 0.985006/1.031011, path augmented_lagrangian"
+      },
+      "lookup_con1.02 certified, feasible, recomputed objective = recorded": {
+        "ok": true,
+        "detail": "gap 3.55e-09, ratios 0.997420/1.020000, path augmented_lagrangian"
+      },
+      "lookup_con1.01 certified, feasible, recomputed objective = recorded": {
+        "ok": true,
+        "detail": "gap 8.86e-09, ratios 0.993152/1.010000, path dual_fallback"
+      },
+      "no content gate failed (saturation < 0.99)": {
+        "ok": true,
+        "detail": {
+          "content_lam0.25": 0.0,
+          "content_lam0.5": 0.0,
+          "content_lam0.75": 0.0,
+          "content_con1.02": 0.0,
+          "content_con1.01": 0.0
+        }
+      },
+      "validation table = recorded table": {
+        "ok": true,
+        "detail": ""
+      },
+      "selection re-derived = frozen": {
+        "ok": true,
+        "detail": {
+          "constant": "B1",
+          "lookup": "B1",
+          "content": "content_lam0.25",
+          "any": "content_lam0.25"
+        }
+      },
+      "manipulation check re-derived = frozen = reported": {
+        "ok": true,
+        "detail": "B3 validation cost +5.09% -> passes"
+      },
+      "deployed test weights = frozen lookups/constants/projections": {
+        "ok": true,
+        "detail": ""
+      },
+      "worst placements re-derived as argmax over 64 (19 predictors)": {
+        "ok": true,
+        "detail": []
+      },
+      "fixed=27, random and transfer placements shared as declared": {
+        "ok": true,
+        "detail": []
+      },
+      "arm ids = test subset": {
+        "ok": true,
+        "detail": ""
+      },
+      "all test arrays finite (684 gate + 190 arm arrays)": {
+        "ok": true,
+        "detail": []
+      },
+      "test ES table = recorded": {
+        "ok": true,
+        "detail": ""
+      },
+      "primary: content_lam0.25 - B1 worst": {
+        "ok": true,
+        "detail": "-0.4906 [-0.5140, -0.4688]; independent [-0.5117, -0.4693] (max endpoint gap 0.21 SD)"
+      },
+      "primary answer re-derived": {
+        "ok": true,
+        "detail": "YES"
+      },
+      "S1: B1 - B1 worst": {
+        "ok": true,
+        "detail": "+0.0000 [+0.0000, +0.0000]; independent [+0.0000, +0.0000] (max endpoint gap 0.00 SD)"
+      },
+      "S1 answer re-derived": {
+        "ok": true,
+        "detail": "NO"
+      },
+      "S3: content_lam0.5 - lookup_lam0.5 random": {
+        "ok": true,
+        "detail": "+0.0023 [+0.0013, +0.0033]; independent [+0.0012, +0.0033] (max endpoint gap 0.10 SD)"
+      },
+      "S3: content_lam0.5 - lookup_lam0.5 worst": {
+        "ok": true,
+        "detail": "-0.0041 [-0.0065, -0.0015]; independent [-0.0065, -0.0016] (max endpoint gap 0.05 SD)"
+      },
+      "S3 answer re-derived": {
+        "ok": true,
+        "detail": "NO"
+      },
+      "S2 ratios recomputed": {
+        "ok": true,
+        "detail": "all within 1.02"
+      },
+      "S4: B3 - B1 worst_score": {
+        "ok": true,
+        "detail": "-0.5364 [-0.5611, -0.5132]"
+      },
+      "S4: B2 - B1 worst_score": {
+        "ok": true,
+        "detail": "-0.5244 [-0.5492, -0.5013]"
+      },
+      "Monte Carlo rule flag computed correctly for all 73 comparisons": {
+        "ok": true,
+        "detail": []
+      },
+      "primary and S1 interpretable under the Monte Carlo rule": {
+        "ok": true,
+        "detail": "0 of 73 comparisons flagged not interpretable (reported as such): []"
+      },
+      "gate vs arm scoring consistency <= 1e-5": {
+        "ok": true,
+        "detail": "max 2.9e-06"
+      },
+      "test size and identities": {
+        "ok": true,
+        "detail": "4000 images, 1651 identities"
+      }
+    }
+  },
+  "failures": [],
+  "n_failures": 0,
+  "result_file_sha256": {
+    "logs/run.log": "b12b2defd7ef99be281fd4c92454bc722a57a889c37043f104abbd027c385319",
+    "logs/seed4_experts.log": "62aa31efd63fea04acb87454c53c5a4b59cbe4d44ef77ee672600e2f21e7cb50",
+    "logs/seed4_gates.log": "9a0f4c119c396b94657f4158b9954b91082c9e81c859c63c33285ec05f84129c",
+    "logs/seed4_select.log": "bc3fd1555c9cca2d886a6e5c5c1b270eb32c0a66bfbf4d3fb31ea8c3555b8d6e",
+    "logs/seed4_test.log": "6867f459483470c744d980b068bd08317475e0e87e61cfa98553efed4a79cc55",
+    "logs/seed5_experts.log": "54f61489fede8a8175c459b46c40a6a262dc1b58c89aae6b6c919f5d6a609205",
+    "logs/seed5_gates.log": "1542b8edf29b2764b9068b996a0064563ba760c3f8eff8f229c66b4d4f25cfc6",
+    "logs/seed5_select.log": "e46965f621d2a0ffeb7709aa246470b6831310f94d8d6884cdf2b819129c9573",
+    "logs/seed5_test.log": "f964856b28a5bac887d11b175f9df9c1afbb7b9ca7ba37c35d3a51570ef47784",
+    "logs/seed6_experts.log": "f0f3b0abef09eb52afb7fa8663b6f300fceb7b82b14c5170746c81e2533e67a0",
+    "logs/seed6_gates.log": "d048c313497b8634e59f55798f6f0624329d949823054e4cbc59be091c44501e",
+    "logs/seed6_select.log": "a7640e0900c6eaaa0e1ef53f1294eb1a74c3a047b4e7bf811c659376b1dc0584",
+    "logs/seed6_test.log": "17c7c4259c0e7a9273b0c00bbd5a0f0750eda032666f4fac1e1defa5717c7e84",
+    "seed4/checkpoints/B0.pt": "bd890c8250e828af02762865c0fbfb81423a9cca9477eb6423573996ffffa903",
+    "seed4/checkpoints/B1.pt": "025b69a9e9a1e272fb9ef60cb486d72ad2db999d2326b51c67a378857bb55be3",
+    "seed4/checkpoints/B2.pt": "15a0410d281a94c6a74a9afc4bd3fa9e4c411a9f172327c0172faa8180934d87",
+    "seed4/checkpoints/B3.pt": "44a7d84c129eb44f7332acf52c1ba321e006ae7d41c34955b7c3f3a47109ba55",
+    "seed4/checkpoints/W.pt": "57be6a70a37ee6e39983a6dfd7a081cba77ddb9be6792bfcf847859aee32771f",
+    "seed4/device.json": "c4209fe243f6d666d0e7621784c5589713b2560d4a4db90d94e5202bb9ff74cc",
+    "seed4/eval_val.npz": "160522f49c1730c238321250e02d4d80960e92a26d3a3763de50fd9a4c101e9f",
+    "seed4/fit_terms.npz": "1047b4acb7cbb5877d59ee503d4447c15e6afdc05805bb278d27a78d56a0fc17",
+    "seed4/fit_terms_info.json": "cec04a2b765dcbfce6894ffdbf5832237014890c161188f29009db2880e9c487",
+    "seed4/frozen_selection.json": "137d6d858bdef5ce1f8c8e03bf8d0b805f6a4dd8e853f90838a162a7b0c028c2",
+    "seed4/gate_log.jsonl": "3d37e35ef7836d5885cfeea308df0fdc76134f16b9386c841e51bf2ab9ded5ce",
+    "seed4/gates/constant_lookup.json": "442727130517478ad87d6255c77ac2fe8bc6a7c077f07377d2883c4ae358f4c7",
+    "seed4/gates/content_con1.01.pt": "44f004aec114ce7de721ebd8cec218b7c661289f30ebe822bb2ec5edd813da7d",
+    "seed4/gates/content_con1.02.pt": "ab3a83c11a21f67d0a800cf941fe20d13f1ce2f5a2ce5faf4fceb73321ec160b",
+    "seed4/gates/content_lam0.25.pt": "4d26cb06b72c5ab583a30c9c06441dd4d65764b4a81485c27988713a4f48b037",
+    "seed4/gates/content_lam0.5.pt": "47f61a74166f60edf4bd72d4e532d36da5aa7322dbcde3edd7a8cc97657ec658",
+    "seed4/gates/content_lam0.75.pt": "d03b82ad5ceeae2d0537aad5c1c9715539b6f4a7224b281e45013533da09478d",
+    "seed4/gates/projections.json": "bb49f63af6ca9ae00bba9096b627253241a814a2dd83fe6bd89c02a411a82f04",
+    "seed4/history.jsonl": "af261dafb35752093a498fcb80602e17d44e5f70e871e8d85a7203b0e82600c8",
+    "seed4/manifest_experts.json": "86de4e015643d74ae4ecae7cd47d3e7920ad7421bf2f8bb7fb256dd30adfe8bb",
+    "seed4/manifest_gates.json": "37113d5d29598b142dfc1c5fff74d36f88503576b6619a8a51c3748bf9f59e7d",
+    "seed4/manifest_select.json": "02bbe70b97ca913c7d191df48a680a3e487aedada08b56510433233011419c1c",
+    "seed4/manifest_test.json": "db408baa0fd5d5f3a851f6ac6d64e00ab01d33fd257fcb5f7f98d0e2ad6dc129",
+    "seed4/mining_stability.json": "4201b16b68bd06da5edbe1c3640d7bfd0ae96516658c98abe8f22b50b72af0d4",
+    "seed4/test_eval_B0.json": "fdc67121d411105e90af2a1143ffda9b36a7a28c28ba41929265ed0cf49393fe",
+    "seed4/test_eval_B0.npz": "d3c296641b79e44c0f0d66ed549f2fd91c714b6e3dc51bf75198edfb11b77eb1",
+    "seed4/test_eval_B1.json": "7a8f73b24247a5385a4a73b855fdc6df305a88be24255b4af960fdaead5aae2a",
+    "seed4/test_eval_B1.npz": "aab5e5fa2ff1553fc204b13f56aac6d4c33f973aec9bd8fcd1b86c0cd97fb838",
+    "seed4/test_eval_B2.json": "8cdfd48fc52c024d38fdc04a83a8aa593b143a0c9e2ecc058f6f20d3d8f086ab",
+    "seed4/test_eval_B2.npz": "458643134078f9bca1986496e0cfd817e897973b2fe6b342f65f4ba9d674461d",
+    "seed4/test_eval_B3.json": "7e795282268ba095376bc451b6e90d7ff5ec94d1e8ca9bb1f2b6693d6fe029e6",
+    "seed4/test_eval_B3.npz": "0438f96bdc62ca8a3c135f1cddfeef31e58bc3b77e77fb8c918e05ad330a38bf",
+    "seed4/test_eval_W.json": "ce49999e5441a70c4410b67a904659b422721239cc3273750d9b016a543c22c1",
+    "seed4/test_eval_W.npz": "6a9afe3ec5369d12dba5c29d966ecb0fa90346b0847d7abf98d9a417322b1fdf",
+    "seed4/test_eval_gates.npz": "dcff93627185c8cd9ca35610a07b29b9e0094c17979219b2f96e35cd54bd765e",
+    "seed4/test_results.json": "ee0ea64a8b9ca4300aceeef5587e654c164bfb37eb2bfc0d549a88222168983b",
+    "seed4/test_search_terms.npz": "bb44e540902ca62566e0da4f541679eafa8fdd691a52e5a7685e871b273e89e5",
+    "seed4/test_transfer_B0.npz": "832cc462d8f0a6422574805f0d18fdbb2117d0c618836210298de0b031d57a4e",
+    "seed4/test_transfer_B1.npz": "2d160fe1feb114ba0c45625eaa5f231411c408862b9b7ec21d79290628a07c72",
+    "seed4/test_transfer_B2.npz": "11f80a54a2ae98bac88699896a1d881b8cc46d2073e90a42bd10e927f12f9138",
+    "seed4/test_transfer_B3.npz": "90c6fc35307adb46ba524401857c1b0dee7189b2c746ec07361c463839add4a4",
+    "seed4/test_transfer_W.npz": "35f69eb96fcaa8191ce3cfa2d2a888e3d2ff90a372d7a41a7a7d4baafc384e52",
+    "seed4/val_search_terms.npz": "ab120348812274824468287584cb46e43064e6d5f8972800878a863101bab996",
+    "seed4/validation_selection.json": "af17137473b09f5261533a665875c4053f1bd9f7522d658f174d7ffb19b48319",
+    "seed4/weights_test.npz": "c0e50f586957a4cc5ca661fe15c652e9b89774666fe5495fcd46e65b7c587ab0",
+    "seed4/weights_val.npz": "d02335381550ebd725df5af225ea1835437a86fcd974aa2e74f2a20a8054c70e",
+    "seed5/checkpoints/B0.pt": "1f73fe92a8f46adc0bc5a510481ac72211be2dddba9c271973cda4c13a530f08",
+    "seed5/checkpoints/B1.pt": "a8b14da81e04e34b7816a0225388bad8c8e245e4fcd92386fc0caacb2b9d66a2",
+    "seed5/checkpoints/B2.pt": "73025a175bbca1ab787908717597b8499adaca51dc5eac904aa4bc5a867524c3",
+    "seed5/checkpoints/B3.pt": "9d01f3ff60adc9135468b887335f8719c3d541611396a727a54b2fe94efe5ec1",
+    "seed5/checkpoints/W.pt": "6775974e9146f81115443768fa1e24821641d39dc82f0293c8e5228a9b89befc",
+    "seed5/device.json": "c4209fe243f6d666d0e7621784c5589713b2560d4a4db90d94e5202bb9ff74cc",
+    "seed5/eval_val.npz": "d0ad04da4d378b3da9aa6e0286cc262a66323e107738613fb042f83128d01d77",
+    "seed5/fit_terms.npz": "9cffbe12b4395e81dd4c2a7e78d23289125115ae5664f4378264e3b0b67e0fbe",
+    "seed5/fit_terms_info.json": "605b87c8cd14a79532b69ffa41ad6fde2bad5820e68534bb59dfe455967ba89c",
+    "seed5/frozen_selection.json": "df0a3e4deadf19948c6b304b139b66e45311d404447fc4d502d81fcadde7319b",
+    "seed5/gate_log.jsonl": "2af58cba21d29818b9419b26326055d8f1fdeb22b76fe6cc072f65a2bb7be7e3",
+    "seed5/gates/constant_lookup.json": "a5480245f35aa4431e4b9c069e53bbee14b136fcb2dab97f370ed90d5a675a89",
+    "seed5/gates/content_con1.01.pt": "21c3a26196cc2ff40c9bc2f573d8960e2479c6ce706222e7964d3ccd37bb6168",
+    "seed5/gates/content_con1.02.pt": "746dd81a265b3fdefe50ce6a69912e8c2764e03eaaeff790d0ccbe200304af0f",
+    "seed5/gates/content_lam0.25.pt": "77b4a48c475b97a591e3b16e38db028dbadfd004ec38274a8d4beed1900fe30c",
+    "seed5/gates/content_lam0.5.pt": "4d3672e144a0e9ac7c91435ba4ae3c8a6416f8877eea06857e85c652bcc6c99e",
+    "seed5/gates/content_lam0.75.pt": "e0772d80dba4617649f243761277d75b842506cc9bf035aad89e3336347c6170",
+    "seed5/gates/projections.json": "f8b46ec69054500a04a809c08e5fb7d1ca34fa9c52276d69cd8717df1709f80b",
+    "seed5/history.jsonl": "315e6f8aa97e6eab6fa18dca75b7fabc4c4d044fdea7cd9ed62d658c99f5b378",
+    "seed5/manifest_experts.json": "24b199928c2e1cc5e2317ab22c649cb842adaa9abc401c9d8a0fd6154dc7c489",
+    "seed5/manifest_gates.json": "fd24b86e03d48d63903b402eda42fa7d360e236cb39b83d64d3c840b7d69df79",
+    "seed5/manifest_select.json": "13e1190cb2ac8ccbf98ce33e53ea3dcc9027c23836f167b2acf56112ed612b4f",
+    "seed5/manifest_test.json": "cdaa2c7da91e706ddcd95212356814d22a4bb746e74a81821d2f38ada242309d",
+    "seed5/test_eval_B0.json": "46b27b62bb006b843c3e0523e59c8f4ba05cbabd36f48fcf9c30155e8e2dd37b",
+    "seed5/test_eval_B0.npz": "dd2b15b209292454a63b9d179dc6c539512398c9e8367e3314646ef3f131c960",
+    "seed5/test_eval_B1.json": "a74088ed34bdc39c99bdc574ccf97037b5ca11a433f349e49c59a5f6d319339e",
+    "seed5/test_eval_B1.npz": "b512c4d2498508e2ffdd61d21801f0ca7322fb4efd1b18481b95310565c10740",
+    "seed5/test_eval_B2.json": "cb10a4dc22ece48873a51cfd42e0b512040b62ea0bb8ce27d4937aa2e382e568",
+    "seed5/test_eval_B2.npz": "523b5a52b69ce3a8b2c59d8f04200f7e47cf63ba7ae10e3a29650bfc070037a9",
+    "seed5/test_eval_B3.json": "0e20a428e0846cc885366ae188f451c11361021d4ab4642163681f10a23c932a",
+    "seed5/test_eval_B3.npz": "78f1a61abd84e6e9de699385b2db19640d2db269d8a863ea90e079faa19024aa",
+    "seed5/test_eval_W.json": "583a9aca21b95510ba75558862dd4180df5884a43716f213f08b5df8ec3e1c93",
+    "seed5/test_eval_W.npz": "2c2e34d9adf31b38fb451926c7bce892c2743b9a31cbf622146281dbab759ea5",
+    "seed5/test_eval_gates.npz": "5b1ce6f452931b5d985ae89416ce4c09d58c20183f683235e605ab5393ed3e42",
+    "seed5/test_results.json": "97e01918ae411ff532c005de8feed5d12468567e9be7e6611029b8422717c8bf",
+    "seed5/test_search_terms.npz": "6fa00c01ff525b8c04c268e51d0b9ea0fc7a025ee61c56ccdacfacfbd4324874",
+    "seed5/test_transfer_B0.npz": "64d285a85a83c7333ae9ee2b4ae3573d47e9a5b76f3c4a3ee9ff71d19bdd9d5b",
+    "seed5/test_transfer_B1.npz": "cca87349aa05c3c7fb57e4d666c527d8dd20d32e61a6ef2776cd147199fcc734",
+    "seed5/test_transfer_B2.npz": "c1fd8fe46562b8a5f39e270586ced183b19db8bc6028aa6c3148ab7fdfb45839",
+    "seed5/test_transfer_B3.npz": "f33a3daf600b6c42aa9f2ca068e2b9e8fc8c51e0fbed6c4be2c9acaf6198881e",
+    "seed5/test_transfer_W.npz": "12b6b7fed0d0843445c266281151b61a74ffc0bfd3e5c7cc887469645c96e3bb",
+    "seed5/val_search_terms.npz": "ff5491d7c53442b9fdfa64e8d3438ce2910e7bc632b95c12f3ef67cb9a7adc45",
+    "seed5/validation_selection.json": "50a0e306c1a659caef71fd6a25491dac66ad86617a10b38c990f2d3b1d87fb11",
+    "seed5/weights_test.npz": "48a99b017d2892366dd3919fcaf04dc5c4aaa56555172b4a6ed8f094a8881e76",
+    "seed5/weights_val.npz": "821369fd8a3ddb3f226b8d81291601a38cb0fd6ee1b00b5db7d24e58d73ac770",
+    "seed6/checkpoints/B0.pt": "5dff171d91565d14425d5a581cb067123d152069fab8006b2705acb2dbe6fbcd",
+    "seed6/checkpoints/B1.pt": "7ecfdeb405ec35538d05f49b26da3293b4962a3488ad24b9b1d8283dac8531c6",
+    "seed6/checkpoints/B2.pt": "6f22f500462dbe14c2390abd828b90e70dbfcb3ef7c927cca07cf46783387412",
+    "seed6/checkpoints/B3.pt": "28c0bb69c9128a5dcc387bb63920c9ba6eb9b5cd88b3dfa4972c9f820aaf3636",
+    "seed6/checkpoints/W.pt": "a42a18464ff80fe530418b69d7fff7fdfb51587eabb5e4ea39abfb386d2613a3",
+    "seed6/device.json": "c4209fe243f6d666d0e7621784c5589713b2560d4a4db90d94e5202bb9ff74cc",
+    "seed6/eval_val.npz": "aa4824b9004e538a73702cfbf0634da1f5c8f5ade59b35b68378a70a0958f097",
+    "seed6/fit_terms.npz": "78df0c7400127719b64f6eced6d89c1876580732a6c79578d049618f8db05897",
+    "seed6/fit_terms_info.json": "dc0799355c4a1eda513a12a5dbe875c53d35aff6e9b54c59c30f4660b4a74282",
+    "seed6/frozen_selection.json": "27bfa0f87fc3063c3b7fb999ba4cbb08e0a325a81720820de952ef40a61d2502",
+    "seed6/gate_log.jsonl": "8ab8f38c38e6df2174e5ceb4cdd52f0f7b72fb56d5a9204cc121e42fd196cc21",
+    "seed6/gates/constant_lookup.json": "480ae8fc67e54b4c8a4a86f7293859edb78ff220ef1dddc39fe1326cd154fc00",
+    "seed6/gates/content_con1.01.pt": "f04e9f028daa83d3ab53a62a0118038439cc03be3e47ec0bb5c998c60798b20e",
+    "seed6/gates/content_con1.02.pt": "c62ef0fe95a53ff11db9c5150ece8bc902fcab27cd55e1736c9388e9b434d714",
+    "seed6/gates/content_lam0.25.pt": "4d9864c27b661db6933af3741b2cdcc91d55adf8c11cbdd9dcb7c12d286cc839",
+    "seed6/gates/content_lam0.5.pt": "a6daf092fb59a32a9715bc624ad7dff385f5e8fbf7e8b84ab1a416bb8b791bcc",
+    "seed6/gates/content_lam0.75.pt": "592952a6785bd50c80f594d881ee5e19eb90bfffa94f81c603b9b60221100546",
+    "seed6/gates/projections.json": "a29bb4fbec1df10b999f858262e55450a3fe2db790fad98ec066364530cbd33d",
+    "seed6/history.jsonl": "37beceb32c0f6fa6b766940671f91754c8bf5e35816fd22ffa23b75202f5cd11",
+    "seed6/manifest_experts.json": "c469ff1e5d8d4796fadd68b65f600a6e8caa01867ca9c48a776d86705fb73bcb",
+    "seed6/manifest_gates.json": "47f858ba10a45ffa8edbacd4a5a55791da214cbd93da5a09d10c8ad68119b9ee",
+    "seed6/manifest_select.json": "86bea793e43ee1f7c0d456d1a8640faf7bb3b574e6e78c30d2a8abc008ea7626",
+    "seed6/manifest_test.json": "d13885ebfedd6ac8eb29abb27aa5c0065219806f9b7fafd9d9d7113dc39f3d61",
+    "seed6/test_eval_B0.json": "023259028a9a69e07414efeb4e58f89b9cf54a69cbd971aef510c391ea4fad46",
+    "seed6/test_eval_B0.npz": "efe013458279196cc413b9f020391820de7d6b1aee9fd12141ffd2b521f148c8",
+    "seed6/test_eval_B1.json": "fa5b3d7ace2eff866ded0c828b8290b11421f9be566985ceff2adf4169e58626",
+    "seed6/test_eval_B1.npz": "222705746d0a7a2d332133577aa8ea1270d66fe6c561db7b51a8b580616b55d0",
+    "seed6/test_eval_B2.json": "d4d462b56fa82e6b4f625fa737652c5edf20f2f773254c3085a2a6e85f9dacf3",
+    "seed6/test_eval_B2.npz": "9250dd20be96af449300e51ff161f2e169a639c265a792f6980d58cbb053775d",
+    "seed6/test_eval_B3.json": "db6c5f2b2f66086171b6a0b3e97342bf6a8fe38a9f2d2d0a8a8482a9104f9694",
+    "seed6/test_eval_B3.npz": "fcfa4e3d54fe6f219f65c3a5ce978c6df1f6e013cc925058d07d2edba149b481",
+    "seed6/test_eval_W.json": "6afdf86d6e78b4a3c553d68d2bf3bcd2c3e878a94a88826cc8ef0dd1a660f572",
+    "seed6/test_eval_W.npz": "cbec65c6d41eabe4f661aeb94367d2b36f427c460a78506b3604f687f8d9b9ff",
+    "seed6/test_eval_gates.npz": "7b4d37cf5d0eeae0ee70aa3fa20b02481cd8509e814385dce0d2446b09d98469",
+    "seed6/test_results.json": "8f3e19b68fdd24cf79aeed98e18019a68cb33a2cd5bbf49d55ec6ad10bb95173",
+    "seed6/test_search_terms.npz": "385a496c259e487242895b501a36c78c19eab74c32f1ec15803917bd9b4017c6",
+    "seed6/test_transfer_B0.npz": "e0c38ae26efc0256a8a656eb76e6f3dcc8c2f6ded7b7343aae5954ed683a5282",
+    "seed6/test_transfer_B1.npz": "84146931d3181cd0cb2628344712b2befee870f1bb1297da0f18ed99270a6d59",
+    "seed6/test_transfer_B2.npz": "4be3103676044f3e1ad77d6574c85dcc20bf0e45584ba2abb06d5845c128c30b",
+    "seed6/test_transfer_B3.npz": "787a0e7bae91de95a492301d63b82206e6971711fccb5addd5d13725ea55e182",
+    "seed6/test_transfer_W.npz": "4cb09cb483ada5aaaae4f9abe89b41f915c675a7acd7e72910a27d297e6905a2",
+    "seed6/val_search_terms.npz": "6490d843056fab95569e00697377af6010d52975f7a8b5fccc847b5987a74b75",
+    "seed6/validation_selection.json": "fc455cc17bca8beda18b705f843a6291b571f8d4c89b97351c20e28013e926b2",
+    "seed6/weights_test.npz": "1a86a1c5b1dbf1b03ec2edc099532ce6726616669fbfbf3e64c868d96c8f28be",
+    "seed6/weights_val.npz": "efb991280fce43015050ec207d5510ee905c3eb4d1996e0d6bff2a71a8beacc6"
+  }
+}

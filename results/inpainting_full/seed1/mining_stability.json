@@ -1,0 +1,22 @@
+[
+  {
+    "n_images": 256,
+    "n_cand": 8,
+    "cheap_draws": 8,
+    "ref_draws": 64,
+    "agree_subsampled_vs_ref": 0.09765625,
+    "mean_rel_regret_subsampled": 0.33828064799308777,
+    "agree_all64_cheap_vs_ref": 0.92578125,
+    "mean_rel_regret_all64_cheap": 0.0018445319728925824
+  },
+  {
+    "n_images": 256,
+    "n_cand": 8,
+    "cheap_draws": 16,
+    "ref_draws": 64,
+    "agree_subsampled_vs_ref": 0.09765625,
+    "mean_rel_regret_subsampled": 0.33795827627182007,
+    "agree_all64_cheap_vs_ref": 0.95703125,
+    "mean_rel_regret_all64_cheap": 0.000734174158424139
+  }
+]

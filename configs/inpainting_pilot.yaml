@@ -1,0 +1,24 @@
+# Inpainting Stage 1 (premise check), ONE seed, validation only. Frozen before running (see .sha256).
+# CelebA aligned, CenterCrop(128) -> 64x64, pixels in [-1, 1]; 8x8 grid of 8x8 patches, one patch hidden.
+# Oracle-knowledge white-box attacker: an upper-bound stress test, not a realistic adversary.
+seed: 1
+n_train: 20000            # images from the seed's identity-disjoint TRAIN split
+n_val: 1000               # images from the seed's identity-disjoint VALIDATION split
+batch_size: 16            # upstream VAEAC CelebA batch size
+warmup_epochs: 20         # W: upstream objective, uniform random training patch
+arm_epochs: 5             # B0/B1/B2/B3, each from the same warm-up checkpoint and optimizer state
+arms: [B0, B1, B2, B3]
+lambda: 1.0               # robust term = lambda * ES / sqrt(192), fixed a priori
+tau: 0.1                  # J_conf diagnostic only (deprecated as a training arm)
+s_train: 8                # draws in the differentiable ES term
+n_cand: 8                 # mined candidate placements per image per step (of 64)
+s_mine: 8                 # CRN draws for mining
+s_search: 16              # evaluation attack search, all 64 placements
+s_score: 200              # fresh scoring draws (Monte Carlo error reported from a second stream)
+eval_batch: 16
+cap_rows: 1024            # max (image x placement x draw) rows per forward pass
+lpips: true
+threads: 8
+streams: {search: 3000, score: 4000, score_rep: 4100, eval_random: 5000, mine: 6000, train_noise: 7000,
+          stability_ref: 8000, stability_cheap: 8100, stability_cand: 8200}
+stability: {n_images: 256, cheap_draws: [8, 16], ref_draws: 64}

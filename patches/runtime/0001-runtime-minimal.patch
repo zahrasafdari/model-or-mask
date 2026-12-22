@@ -1,0 +1,36 @@
+--- a/modules/model.py	2026-10-08 17:47:51
++++ b/modules/model.py	2026-10-08 17:47:51
+@@ -13,7 +13,7 @@
+ #%%
+ class UVAE(nn.Module):
+     def __init__(self, config, EncodedInfo, device):
+-        super(DImVAE, self).__init__()
++        super(UVAE, self).__init__()
+         
+         self.config = config
+         self.EncodedInfo = EncodedInfo
+--- a/modules/train.py	2026-10-08 17:47:51
++++ b/modules/train.py	2026-10-08 17:47:51
+@@ -1,7 +1,10 @@
+ #%%
+ import numpy as np
+ from tqdm import tqdm
+-import wandb
++try:  # optional tracking; never installed or logged in at import time
++    import wandb
++except ImportError:
++    wandb = None
+ 
+ import torch
+ from torch import nn
+@@ -148,7 +151,8 @@
+             [", {}: {:.4f}".format(x, np.mean(y)) for x, y in logs.items()]
+         )
+         print(print_input)
+-        wandb.log({x : np.mean(y) for x, y in logs.items()})
++        if wandb is not None and wandb.run is not None:
++            wandb.log({x : np.mean(y) for x, y in logs.items()})
+         
+     return
+ #%%
+\ No newline at end of file

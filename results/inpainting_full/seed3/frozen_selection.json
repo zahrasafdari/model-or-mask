@@ -1,0 +1,42 @@
+{
+  "seed": 3,
+  "selected": {
+    "constant": "constant_con1.01",
+    "lookup": "lookup_con1.01",
+    "content": "content_con1.01",
+    "any": "content_con1.01"
+  },
+  "zero_margin_selected": {
+    "constant": "constant_con1.02",
+    "lookup": "lookup_con1.02",
+    "content": "content_con1.02",
+    "any": "content_con1.02"
+  },
+  "fallback": {
+    "constant": false,
+    "lookup": false,
+    "content": false,
+    "any": false
+  },
+  "hashes": {
+    "validation_selection.json": "e0d11d20b5cea161c20183a43775d678322c4d174ead9387ff0a961ff71d1ea5",
+    "val_search_terms.npz": "8739984db43f760f8e3f0c290bb9ae30102698aae749ec9d2dd765014beceafe",
+    "weights_val.npz": "c89498915b4714f36573601135da071426e6787e3ce18d80d1ff42cf8a54ab3e",
+    "eval_val.npz": "27148c26459745d9a6d5a3823360c0e69583192014930a2c1d9cd5355e936633",
+    "fit_terms.npz": "0cce2e2fc259839271898c1f339224665149d53e60afb4b37a18542fda6f6e0c",
+    "gates/constant_lookup.json": "4db119d37e27943d1d0579bab19e6fa404dc40311bdc89a7e640e1d11be3b86f",
+    "gates/projections.json": "e51780981f1daaf6e18b8fc32f6a8c90e48ae18df645afcd1e2fd2544dd4ff20",
+    "gates/content_lam0.25.pt": "12f8528d8329d0fc390178fa5236b540d5573182fedb3539ec49f65eb7a045e6",
+    "gates/content_lam0.5.pt": "ccf83ba2d6d766f7537ffea38e3d086474d21fd4e1253dc19b0597462d100537",
+    "gates/content_lam0.75.pt": "b0525e6bd6fe7971072aa935819208e5df18cdc92e8001e15e1074086a0ffb90",
+    "gates/content_con1.02.pt": "4d34dd90604e72722090c2258d9a23296ea50922a31f7f7ea5062a15e2f16185",
+    "gates/content_con1.01.pt": "5379f38f67e497113246af033a3742c1ec6740577920c00964cafc925cb7c3b1",
+    "checkpoints/W.pt": "288abcf6dcb3d3ad9a63d36b04538bc4cdaa57476f1eebd6bc0ace522e02b2c6",
+    "checkpoints/B0.pt": "2b6fe8161c1a45e0b44cf25ab993ff5b0b33aa7c59979898a4ec86459fbce829",
+    "checkpoints/B1.pt": "1947eeb675c2479c7a0170f33525b85f654293530e5eac9f520a759bf7a55b7b",
+    "checkpoints/B2.pt": "c5dc63e756b4256d74f6b562b917e0ef213786af84d236eed53d2e5d9800083b",
+    "checkpoints/B3.pt": "10f436cbc4da35255fc86aca11cb6b19f04101792db0d8b1f5c8a5bc13a27f24"
+  },
+  "frozen_protocol_sha256": "e8e94a44cdf98b32193385d3304c1c827ee4ea8636330ee64e46b7cee3737b11",
+  "frozen_at": "2026-11-12T09:00:41"
+}

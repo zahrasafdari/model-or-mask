@@ -1,0 +1,6 @@
+{
+  "fit_estimator": "fair",
+  "n_negative_curvature": 5075,
+  "n_entries": 256000,
+  "min_curvature": -0.1367193454921205
+}

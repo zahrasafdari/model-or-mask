@@ -1,0 +1,123 @@
+{
+  "n_checks": 27,
+  "n_failed": 0,
+  "checks": [
+    {
+      "check": "analysed images are the first n of the pre-declared order",
+      "ok": true
+    },
+    {
+      "check": "one image per identity",
+      "ok": true
+    },
+    {
+      "check": "selected placement = argmax of saved search ES = worst regime placement",
+      "ok": true
+    },
+    {
+      "check": "fixed = 27, random = Stage 3 placement, transfer = Stage 3 VAEAC attack placement",
+      "ok": true
+    },
+    {
+      "check": "search ES recomputed from saved search draws (max |diff| < 1e-4)",
+      "ok": true,
+      "detail": 1.1108253694658288e-06
+    },
+    {
+      "check": "regime ES recomputed (max |diff| < 1e-4)",
+      "ok": true,
+      "detail": 4.976621502761347e-05
+    },
+    {
+      "check": "coverage recomputed (max |diff| < 1e-6)",
+      "ok": true,
+      "detail": 1.9868214962137642e-08
+    },
+    {
+      "check": "interval width recomputed (max |diff| < 1e-5)",
+      "ok": true,
+      "detail": 1.1937227084590774e-07
+    },
+    {
+      "check": "RMSE recomputed (max |diff| < 1e-5)",
+      "ok": true,
+      "detail": 2.7389475909522787e-08
+    },
+    {
+      "check": "true pooled patches equal 4x4 pooling of the 256x256 images (max |diff| < 1e-5)",
+      "ok": true,
+      "detail": 2.7020772297436935e-07
+    },
+    {
+      "check": "mean ES fixed matches test_results",
+      "ok": true
+    },
+    {
+      "check": "mean coverage fixed matches test_results",
+      "ok": true
+    },
+    {
+      "check": "mean ES random matches test_results",
+      "ok": true
+    },
+    {
+      "check": "mean coverage random matches test_results",
+      "ok": true
+    },
+    {
+      "check": "mean ES worst matches test_results",
+      "ok": true
+    },
+    {
+      "check": "mean coverage worst matches test_results",
+      "ok": true
+    },
+    {
+      "check": "mean ES transfer_vaeac matches test_results",
+      "ok": true
+    },
+    {
+      "check": "mean coverage transfer_vaeac matches test_results",
+      "ok": true
+    },
+    {
+      "check": "diffusion worst/random ratio matches",
+      "ok": true,
+      "detail": 2.7283919942241823
+    },
+    {
+      "check": "ratio inside its bootstrap interval",
+      "ok": true
+    },
+    {
+      "check": "transfer (VAEAC square) / random ratio matches",
+      "ok": true,
+      "detail": 2.0601890832578325
+    },
+    {
+      "check": "attack-frequency map matches",
+      "ok": true
+    },
+    {
+      "check": "VAEAC search argmax reproduces the saved Stage 3 attack placement on every image",
+      "ok": true,
+      "detail": 1.0
+    },
+    {
+      "check": "VAEAC fixed/random/worst ES reproduce the saved Stage 3 values (< 1e-4)",
+      "ok": true
+    },
+    {
+      "check": "VAEAC worst/random ratio matches",
+      "ok": true
+    },
+    {
+      "check": "VAEAC at the diffusion attacker's square / random matches",
+      "ok": true
+    },
+    {
+      "check": "VAEAC per-image values equal the Stage 3 file itself",
+      "ok": true
+    }
+  ]
+}

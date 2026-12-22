@@ -1,0 +1,62 @@
+# Inpainting Stage 3b: does reading the image help when the robust expert is costly?
+# Protocol: docs/inpainting_stage3b_protocol.md. Identical to configs/inpainting_full.yaml (Stage 3) except:
+#   seeds 4-6; mining stability on seed 4; lambda_arm (B3's own robust-term weight, set from the pilot);
+#   manipulation_min_cost; pilot. The pilot (scripts/pilot_inpainting_stage3b.py) runs with lambda_arm.B3
+#   unset; the freeze (scripts/freeze_inpainting_stage3b.py) requires it set to the pilot's choice and the
+#   rest of this file unchanged.
+# Oracle-knowledge white-box attacker: an upper-bound stress test, not a realistic adversary.
+seeds: [4, 5, 6]
+
+# ---- images per seed (identity-disjoint; D3, D4)
+n_train: 20000            # expert training, from train identities NOT held out for gates
+gate_identity_frac: 0.2   # share of the seed's train identities held out for gate fitting
+n_fit: 4000               # gate-fitting images, from the held-out train identities
+n_val: 4000               # selection (validation split)
+n_test: 4000              # evaluated once (test split)
+
+# ---- experts (Stage 1 budget; D1, D2)
+batch_size: 16
+warmup_epochs: 20
+arm_epochs: 5
+arms: [B0, B1, B2, B3]
+lambda: 1.0               # robust term = lambda * ES / sqrt(192) (B1, B2; B3 uses lambda_arm)
+lambda_arm: {B3: 2.0}    # B3's robust-term weight: the pilot's choice, written here before the freeze
+tau: 0.1                  # J_conf diagnostic only
+s_train: 8
+n_cand: 8                 # mined candidate placements per image per step (of 64)
+s_mine: 8
+stability: {seeds: [4], n_images: 256, cheap_draws: [8, 16], ref_draws: 64}
+
+# ---- evaluation draws
+s_search: 16              # attack search over all 64 placements, CRN (stream 3000 + seed)
+s_score: 200              # fresh scoring draws (stream 4000 + seed)
+mc_rep: true              # second scoring pass (stream 4100 + seed) for Monte Carlo error
+eval_batch: 16
+cap_rows: 1024
+lpips: true               # reported, not interpreted
+threads: 8
+
+# ---- gates (Stage 2 v2b settings)
+s_fit: 16
+fit_estimator: fair
+allowance: 1.02           # ordinary-risk constraint: fixed and random ES <= 1.02 x B1
+delta: 0.01               # selection margin: validation ratios <= 1.01
+lambdas: [0.25, 0.5, 0.75]
+train_allowances: [1.02, 1.01]
+constant_step: 1.0e-4
+lookup: {tol: 1.0e-6, maxiter: 60}
+content_gate: {width: 32, hidden: 64, lr: 1.0e-3, batch_images: 32, imitate_epochs: 5, epochs: 30, rho: 100.0,
+               holdout_frac: 0.2, imitate_space: logit, imitate_clip: 0.01, dead_saturated_share: 0.99}
+
+# ---- analysis
+bootstrap: {n: 2000, level: 0.95}     # paired percentile bootstrap, resampling identities
+mc_rule_max_ratio: 0.5                # comparison not interpretable if MC SE > 0.5 x sampling SE
+s3: {lambda: 0.5, noninferiority_rel: 0.005}   # computed by the shared code; a diagnostic in Stage 3b
+manipulation_min_cost: 0.05          # a seed counts toward H if B3's validation cost vs B1 >= 5%
+pilot: {seed: 101, lambdas: [2.0, 4.0]}       # validation-only pilot that chooses lambda_arm.B3
+
+streams: {search: 3000, score: 4000, score_rep: 4100, eval_random: 5000, mine: 6000, train_noise: 7000,
+          stability_ref: 8000, stability_cheap: 8100, stability_cand: 8200,
+          gate_fit: 9000, mix_coin: 9100, gate_init: 9200, gate_order: 9300, crossfit: 9400, gate_holdout: 9600,
+          bootstrap: 9800, subset_identity: 9900, subset_expert: 9910, subset_gate: 9920, subset_val: 9930,
+          subset_test: 9940}

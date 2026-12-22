@@ -1,0 +1,94 @@
+{
+ "seed": 2,
+ "device": "cuda",
+ "gpu": "NVIDIA L40S",
+ "torch": "2.14.1+cu130",
+ "python": "3.11.18",
+ "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+ "tf32_off": true,
+ "frozen_file_sha256": "f3957dfb6f3184bc49831535338bc5b2789cea04805bff58f84c1f24e98e9a73",
+ "smoke": false,
+ "config": {
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "stage_of_seed": {
+   "1": {
+    "config": "configs/inpainting_full.yaml",
+    "frozen": "configs/inpainting_full.frozen.json",
+    "dir": "results/inpainting_full/seed1"
+   },
+   "2": {
+    "config": "configs/inpainting_full.yaml",
+    "frozen": "configs/inpainting_full.frozen.json",
+    "dir": "results/inpainting_full/seed2"
+   },
+   "3": {
+    "config": "configs/inpainting_full.yaml",
+    "frozen": "configs/inpainting_full.frozen.json",
+    "dir": "results/inpainting_full/seed3"
+   },
+   "4": {
+    "config": "configs/inpainting_stage3b.yaml",
+    "frozen": "configs/inpainting_stage3b.frozen.json",
+    "dir": "results/inpainting_stage3b/seed4"
+   },
+   "5": {
+    "config": "configs/inpainting_stage3b.yaml",
+    "frozen": "configs/inpainting_stage3b.frozen.json",
+    "dir": "results/inpainting_stage3b/seed5"
+   },
+   "6": {
+    "config": "configs/inpainting_stage3b.yaml",
+    "frozen": "configs/inpainting_stage3b.frozen.json",
+    "dir": "results/inpainting_stage3b/seed6"
+   }
+  },
+  "out": "results/stage4_worst_position",
+  "max_images_per_person": 5,
+  "n_fit_images": 500,
+  "s_search": 16,
+  "s_score": 200,
+  "s_fit": 64,
+  "scale_grid": {
+   "start": 0.8,
+   "stop": 2.5,
+   "step": 0.05
+  },
+  "level": 0.9,
+  "batch": 8,
+  "cap_rows": 2048,
+  "chunk_images": 256,
+  "streams": {
+   "search": 21000,
+   "score": 22000,
+   "mix_coin": 23000,
+   "fit": 24000,
+   "bootstrap": 26000,
+   "choose_eval": 31000,
+   "choose_fit": 32000
+  },
+  "bootstrap": {
+   "n": 2000,
+   "level": 0.95
+  },
+  "hypotheses": {
+   "h1_gap_points": 5.0,
+   "h2_share": 0.5,
+   "h3_share": 0.5
+  }
+ },
+ "n_eval_images": 1779,
+ "n_eval_people": 415,
+ "eval_ids_sha": "54cd17d4abc5657a",
+ "lookup": "lookup_con1.02",
+ "fit_seconds": 304.8046990200528,
+ "eval_seconds": 3665.0036379359663,
+ "wall_seconds": 3971.679441260989,
+ "cuda_max_allocated_mb": 1744.0986328125
+}

@@ -1,0 +1,49 @@
+{
+  "seed": 5,
+  "selected": {
+    "constant": "B1",
+    "lookup": "lookup_lam0.75",
+    "content": "content_con1.01",
+    "any": "content_con1.01"
+  },
+  "zero_margin_selected": {
+    "constant": "constant_con1.01",
+    "lookup": "lookup_lam0.75",
+    "content": "content_lam0.75",
+    "any": "content_lam0.75"
+  },
+  "fallback": {
+    "constant": true,
+    "lookup": false,
+    "content": false,
+    "any": false
+  },
+  "manipulation_check": {
+    "b3_val_fixed_ratio": 1.0985162679848952,
+    "b3_val_random_ratio": 1.029064800505307,
+    "b3_val_cost": 0.09851626798489521,
+    "min_cost": 0.05,
+    "passes": true
+  },
+  "hashes": {
+    "validation_selection.json": "50a0e306c1a659caef71fd6a25491dac66ad86617a10b38c990f2d3b1d87fb11",
+    "val_search_terms.npz": "ff5491d7c53442b9fdfa64e8d3438ce2910e7bc632b95c12f3ef67cb9a7adc45",
+    "weights_val.npz": "821369fd8a3ddb3f226b8d81291601a38cb0fd6ee1b00b5db7d24e58d73ac770",
+    "eval_val.npz": "d0ad04da4d378b3da9aa6e0286cc262a66323e107738613fb042f83128d01d77",
+    "fit_terms.npz": "9cffbe12b4395e81dd4c2a7e78d23289125115ae5664f4378264e3b0b67e0fbe",
+    "gates/constant_lookup.json": "a5480245f35aa4431e4b9c069e53bbee14b136fcb2dab97f370ed90d5a675a89",
+    "gates/projections.json": "f8b46ec69054500a04a809c08e5fb7d1ca34fa9c52276d69cd8717df1709f80b",
+    "gates/content_lam0.25.pt": "77b4a48c475b97a591e3b16e38db028dbadfd004ec38274a8d4beed1900fe30c",
+    "gates/content_lam0.5.pt": "4d3672e144a0e9ac7c91435ba4ae3c8a6416f8877eea06857e85c652bcc6c99e",
+    "gates/content_lam0.75.pt": "e0772d80dba4617649f243761277d75b842506cc9bf035aad89e3336347c6170",
+    "gates/content_con1.02.pt": "746dd81a265b3fdefe50ce6a69912e8c2764e03eaaeff790d0ccbe200304af0f",
+    "gates/content_con1.01.pt": "21c3a26196cc2ff40c9bc2f573d8960e2479c6ce706222e7964d3ccd37bb6168",
+    "checkpoints/W.pt": "6775974e9146f81115443768fa1e24821641d39dc82f0293c8e5228a9b89befc",
+    "checkpoints/B0.pt": "1f73fe92a8f46adc0bc5a510481ac72211be2dddba9c271973cda4c13a530f08",
+    "checkpoints/B1.pt": "a8b14da81e04e34b7816a0225388bad8c8e245e4fcd92386fc0caacb2b9d66a2",
+    "checkpoints/B2.pt": "73025a175bbca1ab787908717597b8499adaca51dc5eac904aa4bc5a867524c3",
+    "checkpoints/B3.pt": "9d01f3ff60adc9135468b887335f8719c3d541611396a727a54b2fe94efe5ec1"
+  },
+  "frozen_protocol_sha256": "7269283a3efab25761c34f9f479dedde2bfec94f76b79b05d8704f2ddf9b3562",
+  "frozen_at": "2026-11-13T02:46:25"
+}

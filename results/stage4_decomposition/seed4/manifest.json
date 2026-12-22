@@ -1,0 +1,20 @@
+{
+ "seed": 4,
+ "status": "exploratory, post-hoc",
+ "device": "cuda",
+ "gpu": "NVIDIA L40S",
+ "torch": "2.14.1+cu130",
+ "python": "3.11.18",
+ "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+ "tf32_off": true,
+ "decomp_frozen_sha256": "112e0fa56316b6de3d8f4b292bd8369f9f70f0c6a8e63381f1c1aea215e9d289",
+ "stage4_frozen_sha256": "f3957dfb6f3184bc49831535338bc5b2789cea04805bff58f84c1f24e98e9a73",
+ "smoke": false,
+ "n_images": 401,
+ "n_stage4_images": 1679,
+ "ids_sha": "c1e35d69c10b25e9",
+ "pair_identity_max_rel_err": null,
+ "eval_seconds": 813.0126555989846,
+ "wall_seconds": 815.8272413600353,
+ "cuda_max_allocated_mb": 1732.54150390625
+}

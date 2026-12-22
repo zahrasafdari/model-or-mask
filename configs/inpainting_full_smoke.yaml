@@ -1,0 +1,92 @@
+# SOFTWARE CHECK ONLY (Stage 3 runner smoke test on a few images; never reported as a result).
+seeds:
+- 1
+- 2
+n_train: 96
+gate_identity_frac: 0.2
+n_fit: 48
+n_val: 48
+n_test: 48
+batch_size: 16
+warmup_epochs: 1
+arm_epochs: 1
+arms:
+- B0
+- B1
+- B2
+- B3
+lambda: 1.0
+tau: 0.1
+s_train: 8
+n_cand: 8
+s_mine: 8
+stability:
+  seeds:
+  - 1
+  n_images: 16
+  cheap_draws:
+  - 4
+  ref_draws: 8
+s_search: 4
+s_score: 8
+mc_rep: true
+eval_batch: 16
+cap_rows: 1024
+lpips: false
+threads: 8
+s_fit: 4
+fit_estimator: fair
+allowance: 1.02
+delta: 0.01
+lambdas:
+- 0.25
+- 0.5
+- 0.75
+train_allowances:
+- 1.02
+- 1.01
+constant_step: 0.0001
+lookup:
+  tol: 1.0e-06
+  maxiter: 60
+content_gate:
+  width: 8
+  hidden: 16
+  lr: 0.001
+  batch_images: 16
+  imitate_epochs: 1
+  epochs: 2
+  rho: 100.0
+  holdout_frac: 0.2
+  imitate_space: logit
+  imitate_clip: 0.01
+  dead_saturated_share: 0.99
+bootstrap:
+  n: 200
+  level: 0.95
+mc_rule_max_ratio: 0.5
+s3:
+  lambda: 0.5
+  noninferiority_rel: 0.005
+streams:
+  search: 3000
+  score: 4000
+  score_rep: 4100
+  eval_random: 5000
+  mine: 6000
+  train_noise: 7000
+  stability_ref: 8000
+  stability_cheap: 8100
+  stability_cand: 8200
+  gate_fit: 9000
+  mix_coin: 9100
+  gate_init: 9200
+  gate_order: 9300
+  crossfit: 9400
+  gate_holdout: 9600
+  bootstrap: 9800
+  subset_identity: 9900
+  subset_expert: 9910
+  subset_gate: 9920
+  subset_val: 9930
+  subset_test: 9940

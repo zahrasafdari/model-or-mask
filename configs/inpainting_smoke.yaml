@@ -1,0 +1,24 @@
+# SMOKE: software check only, never reported as a result.
+# CelebA aligned, CenterCrop(128) -> 64x64, pixels in [-1, 1]; 8x8 grid of 8x8 patches, one patch hidden.
+# Oracle-knowledge white-box attacker: an upper-bound stress test, not a realistic adversary.
+seed: 1
+n_train: 256
+n_val: 48
+batch_size: 16            # upstream VAEAC CelebA batch size
+warmup_epochs: 1
+arm_epochs: 1
+arms: [B0, B1, B2, B3]
+lambda: 1.0               # robust term = lambda * ES / sqrt(192), fixed a priori
+tau: 0.1                  # J_conf diagnostic only (deprecated as a training arm)
+s_train: 4
+n_cand: 4
+s_mine: 4
+s_search: 8
+s_score: 32
+eval_batch: 16
+cap_rows: 1024            # max (image x placement x draw) rows per forward pass
+lpips: true
+threads: 8
+streams: {search: 3000, score: 4000, score_rep: 4100, eval_random: 5000, mine: 6000, train_noise: 7000,
+          stability_ref: 8000, stability_cheap: 8100, stability_cand: 8200}
+stability: {n_images: 16, cheap_draws: [4], ref_draws: 16}

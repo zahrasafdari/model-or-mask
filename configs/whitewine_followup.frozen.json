@@ -1,0 +1,29 @@
+{
+  "frozen_at": "2026-10-09T00:17:17",
+  "note": "Hashes verified by scripts/run_whitewine_followup.py at every start. Frozen before training white-wine experts.",
+  "files": {
+    "docs/whitewine_followup_protocol.md": "09da3a075fd8a0a861e2e3e1bc2f90612912845e8687d8f8d3d7f81b33d8cc02",
+    "configs/whitewine_followup.yaml": "cb9955edaf083dd576de7e87849267dcf1e9b7b819268b4ddcd96342a51dc2c3",
+    "configs/learnedvar_whitewine_experts.yaml": "28f4b5a13b5fb73b488388c5104d60669983cd5fe8f31bb3b65c72a31f361e7d",
+    "scripts/run_whitewine_followup.py": "a056c45be96236587f8484fd7bbeaf41890fe2387a4fa8abc5562987a0195a53",
+    "scripts/run_experiment.py": "0795e7d647afd14ff9481be3c94184ce29f85b87ce42d61a251fd0e90d2c641d",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/adaptive_mixture.py": "da09b4b51bb02929d010270e71fc3774dd40a0c9c390aa1ea09290abb073bacd",
+    "src/attacks.py": "7b7190f63a9ff08a16ecaa068e1a8fda7350ea4f312dd184e8d9de9949e7361f",
+    "src/data.py": "1141f9da3a4ce0de388fd2aaa1db58b534d974b1670a539cec70ea8c1af5d77b",
+    "src/evaluate.py": "6f9c3657f65e7a456a8b77525691ed479837d3e1f7baf3eb1f8f8257e93b668f",
+    "src/mask_mixture.py": "c3342d274a250fa36e7172976a4be9c9ede04e39bd71fa597471a1ebd0d441c5",
+    "src/masks.py": "6228b75a725b404497bb1bf9c6dd9173ebd8a2a5d26dcd43afac27e9337b5bdd",
+    "src/oracle.py": "312a1de29c05db6c1919039dd3ca24b57b8c0a66cc10d0bf3d4c49c5374d7bf0",
+    "src/pipeline.py": "d8dbf8c319447ffaa46b1e99dfd9be03f308740e394ccdfe738f07a1e64607cf",
+    "src/scores.py": "160e5780d250b643f648da01ebe56e0eb58444eb5e668360caa9e810531f719b",
+    "src/train.py": "42e8d65742beb115f954b574e4a922fe0a60b74a5735fff0c7ddf1eba5ad9332",
+    "src/upstream.py": "a1da0b3872a13a69b1ec32225768f63e611a979c6ab8e1192704bb89bf9557e5",
+    "src/uvae_adapter.py": "1e0e9709ed6207d50c3f4109b9604bbcb39cc51e4ba131138217a9085f3db4fd",
+    "patches/model/0001-learned-prior-variance.patch": "c4d88288107d99f7caf0e60f7778431da5cf95c0753f4f6aea34dfc5a61faade",
+    "patches/model_global/0001-learned-global-prior-variance.patch": "87fcbde528ac3231f3a9abb0605896ab20797f394f3fe0d0797331436f124fab",
+    "patches/numerical/0001-quantile-inverse-robust.patch": "6d2dffbb5af7fb8f0fa37496a686330d894e32d4cdca91d1494dc3a0e2d5983a",
+    "patches/runtime/0001-runtime-minimal.patch": "aa3651df4ab143cf65eef37e54edb6aaccda5487e4a6d40f6aa97745622026e7",
+    "data/raw/winequality-white.csv": "76c3f809815c17c07212622f776311faeb31e87610d52c26d87d6e361b169836"
+  }
+}

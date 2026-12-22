@@ -1,0 +1,21 @@
+--- a/modules/model.py	2026-10-08 19:51:49
++++ b/modules/model.py	2026-10-08 19:51:49
+@@ -48,12 +48,15 @@
+         self.prior = nn.Sequential(
+             nn.Linear(self.p, self.hidden_dim),
+             nn.ELU(),
+-            nn.Linear(self.hidden_dim, config["latent_dim"]), # only mean vector
++            nn.Linear(self.hidden_dim, config["latent_dim"] * 2), # [model patch] mean and log-variance
+         ).to(device)
++        with torch.no_grad(): # [model patch] start exactly at the upstream fixed variance
++            self.prior[-1].weight[config["latent_dim"]:] = 0.
++            self.prior[-1].bias[config["latent_dim"]:] = float(np.log(config["prior_var"]))
+     
+     def get_prior(self, conditional_batch):
+-        mean = self.prior(conditional_batch)
+-        logvar = (self.config["prior_var"] * torch.ones(mean.shape).to(self.device)).log()
++        h = self.prior(conditional_batch) # [model patch] learned, context-dependent variance
++        mean, logvar = torch.split(h, self.config["latent_dim"], dim=1)
+         return mean, logvar
+     
+     def get_posterior(self, input):
